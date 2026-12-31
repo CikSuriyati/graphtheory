@@ -2469,6 +2469,35 @@
       }).join('') + '</div>';
     }
 
+    /* Study mode: the details, told the way this version runs (16 levels, both tests compulsory, playing alone). */
+    function studyDetails(card, li) {
+      const n = GQT.count ? GQT.count() : 10, at = STUDY.opensAtText();
+      return card(1, T('The map', 'Peta'), li([
+          T('Four <b>worlds</b>, 4 levels each. Start any world you like, but play its levels in order.', 'Empat <b>dunia</b>, 4 tahap setiap satu. Mulakan mana-mana dunia, tetapi main tahapnya mengikut turutan.'),
+          T('Not sure where to go? Press the button under <b>Your next mission</b>.', 'Tidak pasti hendak ke mana? Tekan butang di bawah <b>Misi seterusnya</b>.'),
+          T('The bonus worlds and the Boss Level open <b>after the post-test</b>.', 'Dunia bonus dan Tahap Bos dibuka <b>selepas ujian pasca</b>.')
+        ])) +
+        card(2, T('Playing a level', 'Bermain satu tahap'), li([
+          T('Read the story and the question, then <b>tap the places and lines</b> on the map. On a phone, tap <b>Story</b> to read the story again.', 'Baca cerita dan soalan, kemudian <b>ketik tempat dan garisan</b> pada peta. Pada telefon, ketik <b>Cerita</b> untuk membacanya semula.'),
+          T('<b>Mistakes are fine.</b> The game explains what went wrong, and your best score counts.', '<b>Tidak mengapa jika tersilap.</b> Permainan menerangkan kesilapan anda, dan markah terbaik anda yang dikira.'),
+          T('Stuck? <b>Hint</b> gives a clue (you lose the no-hint bonus). <b>Learn</b> shows the working (−10 XP, or free when the game offers it).', 'Tersekat? <b>Petunjuk</b> memberi bantuan (bonus tanpa petunjuk hilang). <b>Belajar</b> menunjukkan jalan kerja (−10 XP, atau percuma apabila permainan menawarkannya).')
+        ])) +
+        card(3, T('XP, stars and badges', 'XP, bintang dan lencana'), li([
+          T('Up to <b>100 XP</b> and <b>3 stars</b> a level. Play again to collect the rest.', 'Sehingga <b>100 XP</b> dan <b>3 bintang</b> setiap tahap. Main semula untuk mengumpul selebihnya.'),
+          T('Clear all 4 levels of a world to earn its <b>stamp</b> and open <b>Discover the rule</b> (+20 XP).', 'Selesaikan kesemua 4 tahap sesuatu dunia untuk mendapat <b>cop</b> dan membuka <b>Temui peraturannya</b> (+20 XP).')
+        ])) +
+        card(4, T('The two tests', 'Dua ujian'), li([
+          T('Both tests have ' + n + ' questions. You <b>can’t skip</b> them, and you get one try. They are not for your grade.', 'Kedua-dua ujian mempunyai ' + n + ' soalan. Anda <b>tidak boleh melangkaunya</b>, dan anda ada satu cubaan sahaja. Ujian ini tidak dikira untuk gred.'),
+          (at ? T('The post-test opens at <b>' + at + '</b>, or earlier with your lecturer’s code.', 'Ujian pasca dibuka pada <b>' + at + '</b>, atau lebih awal dengan kod pensyarah.') : T('The post-test opens later, at a set time or with your lecturer’s code.', 'Ujian pasca dibuka kemudian, pada masa yang ditetapkan atau dengan kod pensyarah.')) +
+            ' ' + T('Finish your level first; then take the test before you play on.', 'Selesaikan tahap anda dahulu, kemudian jawab ujian itu sebelum terus bermain.'),
+          T('<b>Don’t refresh or close the page during a test</b>, or you will have to start that test again.', '<b>Jangan muat semula atau tutup halaman semasa ujian</b>. Jika tidak, anda perlu memulakan ujian itu semula.')
+        ])) +
+        card(5, T('Before you leave', 'Sebelum anda pergi'), li([
+          T('Use the <b>same phone or laptop</b> from start to finish. Your progress is saved on it.', 'Gunakan <b>telefon atau komputer riba yang sama</b> dari mula hingga akhir. Kemajuan anda disimpan pada peranti itu.'),
+          T('Open <b>My progress</b>, press <b>Submit results</b> and wait for <b>“Sent!”</b>', 'Buka <b>Kemajuan saya</b>, tekan <b>Hantar keputusan</b> dan tunggu sehingga <b>“Berjaya!”</b> dipaparkan.')
+        ]));
+    }
+
     function renderGuide() {
       stopTour();
       const card = (n, h, body) => '<div class="guide-card"><div class="qn">' + n + '</div><div><h3>' + h + '</h3>' + body + '</div></div>';
@@ -2476,8 +2505,10 @@
       $('screen-guide').innerHTML =
         '<div class="kicker">' + T('Player guide', 'Panduan pemain') + '</div>' +
         '<h1>' + T('How to <span class="script">play</span>', 'Cara <span class="script">bermain</span>') + '</h1>' +
-        '<p class="guide-lede">' + T('Graph Quest turns the SPM Form 4 chapter <i>Network in Graph Theory</i> into six worlds of puzzles. Here is everything you need.',
-          'Graph Quest menjadikan bab SPM Tingkatan 4 <i>Rangkaian dalam Teori Graf</i> kepada enam dunia teka-teki. Ini semua yang anda perlu tahu.') + '</p>' +
+        '<p class="guide-lede">' + (STUDY_ON ? T('Graph Quest turns the SPM Form 4 chapter <i>Network in Graph Theory</i> into four worlds of puzzles. Here is everything you need.',
+          'Graph Quest menjadikan bab SPM Tingkatan 4 <i>Rangkaian dalam Teori Graf</i> kepada empat dunia teka-teki. Ini semua yang anda perlu tahu.')
+          : T('Graph Quest turns the SPM Form 4 chapter <i>Network in Graph Theory</i> into six worlds of puzzles. Here is everything you need.',
+          'Graph Quest menjadikan bab SPM Tingkatan 4 <i>Rangkaian dalam Teori Graf</i> kepada enam dunia teka-teki. Ini semua yang anda perlu tahu.')) + '</p>' +
         '<h2 class="guide-h2">' + T('Your quest, step by step', 'Pengembaraan anda, langkah demi langkah') + '</h2>' +
         '<div class="row guide-tools"><button class="btn sm" id="guide-tour">▶ ' + T('Play the tour', 'Main lawatan') + '</button>' +
         '<button class="btn sm ghost" id="guide-speak" aria-pressed="' + !!st.guideSpeak + '">' + speakLabel() + '</button></div>' +
@@ -2487,6 +2518,7 @@
         badgeGalleryHtml() +
         '<h2 class="guide-h2">' + T('The details', 'Butiran') + '</h2>' +
         '<div class="guide-grid">' +
+        (STUDY_ON ? studyDetails(card, li) :
         card(1, T('The map', 'Peta'), li([
           T('Four <b>core worlds</b>, 5 levels each. Play them in any order.', 'Empat <b>dunia teras</b>, 5 tahap setiap satu. Main mengikut apa-apa susunan.'),
           T('<b>Your next mission</b> at the top always points to a good next level.', '<b>Misi seterusnya</b> di bahagian atas sentiasa menunjukkan tahap yang sesuai.'),
@@ -2516,7 +2548,7 @@
           T('Progress is saved <b>on this device</b> — use the same phone or laptop each time.', 'Kemajuan disimpan <b>pada peranti ini</b> — guna telefon atau komputer riba yang sama setiap kali.'),
           T('On <b>My progress</b>, press <b>Submit results</b> to send your work to your teacher. Submit as often as you like — it never ends your game.', 'Di <b>Kemajuan saya</b>, tekan <b>Hantar keputusan</b> untuk menghantar kerja anda kepada guru. Hantar seberapa kerap yang anda mahu — ia tidak menamatkan permainan.'),
           T('The <b>class board</b> shows this week’s teams and players. Your team wins together — help each other.', '<b>Papan kelas</b> menunjukkan pasukan dan pemain minggu ini. Pasukan anda menang bersama — saling membantu.')
-        ])) +
+        ]))) +
         '</div>' +
         '<p class="muted" style="margin-top:18px;">' + T('Tip: the BM / EN button at the top switches language at any time.', 'Tip: butang BM / EN di atas menukar bahasa pada bila-bila masa.') + '</p>' +
         '<div class="row" style="margin-top:14px;"><button class="btn" id="guide-go">' +

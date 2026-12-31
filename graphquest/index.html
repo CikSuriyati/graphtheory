@@ -1820,7 +1820,7 @@
         </div>
         <div class="fld-wide">
           <label class="fld" for="in-reg" id="lbl-reg"></label>
-          <input type="text" id="in-reg" placeholder="17 / Aina Sofea" autocomplete="off" spellcheck="false" maxlength="40">
+          <input type="text" id="in-reg" placeholder="Aina Sofea / 17 / 2027123456" autocomplete="off" spellcheck="false" maxlength="40">
         </div>
       </div>
       <p class="team-note" id="entry-team"></p>
@@ -2193,9 +2193,9 @@
       $('lbl-group').innerHTML = T('Group <span class="muted">(optional)</span>', 'Kumpulan <span class="muted">(pilihan)</span>');
       $('entry-team').innerHTML = T('<b>Playing alone?</b> Leave Group empty. <b>Playing as a team?</b> Everyone in the team types the same group name, for example <b>Melur</b>. Your team’s average XP is ranked against the other teams in your class.',
         '<b>Bermain seorang?</b> Biarkan Kumpulan kosong. <b>Bermain secara berpasukan?</b> Setiap ahli pasukan menaip nama kumpulan yang sama, contohnya <b>Melur</b>. Purata XP pasukan anda akan disusun dengan pasukan lain dalam kelas anda.');
-      $('lbl-reg').textContent = T('Name or register number', 'Nama atau nombor giliran');
-      $('entry-privacy').textContent = T('Your teacher gives you the class code. Use the same name or number every time. Your progress is saved on this device.',
-        'Guru anda akan memberi kod kelas. Gunakan nama atau nombor yang sama setiap kali. Kemajuan anda disimpan pada peranti ini.');
+      $('lbl-reg').textContent = T('Name, register number or student ID', 'Nama, nombor giliran atau ID pelajar');
+      $('entry-privacy').textContent = T('Your teacher gives you the class code. Use the same name, number or ID every time. Your progress is saved on this device.',
+        'Guru anda akan memberi kod kelas. Gunakan nama, nombor atau ID yang sama setiap kali. Kemajuan anda disimpan pada peranti ini.');
       $('btn-enter').textContent = T('Enter the quest →', 'Mulakan pengembaraan →');
       $('btn-entry-help').textContent = T('How to play', 'Cara bermain');
       $('entry-guide').innerHTML = [
@@ -2221,7 +2221,7 @@
       });
       $('entry-error').textContent = !okC ? T('Enter your class code, for example 4S1.', 'Masukkan kod kelas, contohnya 4S1.')
         : !okG ? T('A group name uses letters and numbers, for example 1 or Melur. Leave it empty to play alone.', 'Nama kumpulan menggunakan huruf dan nombor, contohnya 1 atau Melur. Biarkan kosong jika bermain seorang.')
-          : !okR ? T('Enter your name or register number.', 'Masukkan nama atau nombor giliran anda.') : '';
+          : !okR ? T('Enter your name, register number or student ID.', 'Masukkan nama, nombor giliran atau ID pelajar anda.') : '';
       if (!okC) return $('in-class').focus();
       if (!okG) return $('in-group').focus();
       if (!okR) return $('in-reg').focus();
@@ -2272,7 +2272,7 @@
       const postDone = tests.some(r => r.test === 'post'), need = GQT.POST_AFTER_LEVELS;
       const stops = [
         { icon: '🚩', done: !!st.classCode, h: T('Start', 'Mula'),
-          say: T('Type the class code from your teacher and your name or register number. Playing as a team? Add your group too.', 'Taip kod kelas daripada guru dan nama atau nombor giliran anda. Bermain secara berpasukan? Isi juga kumpulan anda.') },
+          say: T('Type the class code from your teacher and your name, register number or student ID. Playing as a team? Add your group too.', 'Taip kod kelas daripada guru dan nama, nombor giliran atau ID pelajar anda. Bermain secara berpasukan? Isi juga kumpulan anda.') },
         { icon: '📝', done: tests.some(r => r.test === 'pre') || cleared > 0, h: T('Pre-test', 'Ujian pra'),
           say: T('Answer 10 quick questions on your own. It is not for your grade — it shows what you know before playing.', 'Jawab 10 soalan pantas secara sendiri. Ujian ini tidak dikira untuk gred. Ia menunjukkan apa yang anda tahu sebelum bermain.') },
         { icon: '🎮', done: cleared >= need, h: T('Play the 6 worlds', 'Main 6 dunia'), worlds: true,

@@ -1,0 +1,3532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- class copy: this address always opens the 16-level route -->
+  <script>if (new URLSearchParams(location.search).get('study') !== '1') location.replace(location.pathname + '?study=1');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="copyright" content="© 2025–2026 GraphTheory. Licensed CC BY-NC-ND 4.0.">
+  <title>GRAPH QUEST — Turn every graph into a challenge</title>
+  <meta name="description"
+    content="A graph theory game for SPM Form 4: Network in Graph Theory. Build routes, find shortest paths and discover the rules yourself. English and Bahasa Melayu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f7;
+      --card: #ffffff;
+      --ink: #17130c;
+      --ink-soft: #57514a;
+      --ink-faint: #8d867e;
+      --line: #eae4e1;
+      --orange: #ee6c34;
+      --orange-soft: #fdeee7;
+      --blue: #7ca3f9;
+      --blue-soft: #eaf0fe;
+      --green: #a2dd70;
+      --green-soft: #eef8e6;
+      --yellow: #ffd54a;
+      --yellow-soft: #fff7e0;
+      --terra: #df876e;
+      --terra-soft: #fdeae5;
+      --r-card: 24px;
+      --r-btn: 12px;
+      --maxw: 860px;
+      --shadow: 0 2px 0 rgba(23, 19, 12, .04), 0 12px 32px -18px rgba(23, 19, 12, .28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 18px 20px 90px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: 38px;
+    }
+
+    h2 {
+      font-size: 25px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .script {
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+      color: var(--orange);
+      font-size: 1.28em;
+      line-height: .9;
+      display: inline-block;
+      transform: rotate(-2deg);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--ink-soft);
+    }
+
+    .muted {
+      color: var(--ink-faint);
+      font-size: 13.5px;
+    }
+
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 8px;
+    }
+
+    b.ink {
+      color: var(--ink);
+    }
+
+    /* ---- top bar ---- */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-family: "Fraunces", serif;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -.01em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand i {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .toplinks {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tlink {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .tlink:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* ---- buttons ---- */
+    .btn {
+      appearance: none;
+      border: 2px solid var(--ink);
+      border-radius: var(--r-btn);
+      padding: 12px 22px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--orange);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform .08s, box-shadow .08s, background .15s;
+    }
+
+    .btn:hover {
+      background: #f4854f;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .btn[disabled] {
+      background: #e8e3df;
+      color: #7a736c;
+      border-color: #cfc8c3;
+      box-shadow: 0 3px 0 #cfc8c3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn.ghost {
+      background: #fff;
+    }
+
+    .btn.ghost:hover {
+      background: #fdf6f2;
+    }
+
+    .btn.sm {
+      padding: 8px 14px;
+      font-size: 13.5px;
+      border-radius: 10px;
+    }
+
+    .btn.pulse {
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 0 var(--ink);
+      }
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .spread {
+      justify-content: space-between;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    input[type=text] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--line);
+      border-radius: var(--r-btn);
+      font: inherit;
+      font-size: 16px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input[type=text]:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    input[type=text]::placeholder {
+      color: #b9b2ab;
+    }
+
+    input.bad {
+      border-color: var(--terra);
+    }
+
+    .fld-wide {
+      grid-column: 1 / -1;
+    }
+
+    .team-note {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 4px 0 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--yellow-soft);
+    }
+
+    label.fld {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 7px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 24px 0 8px;
+    }
+
+    /* ---- sticker chips ---- */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 18px 0 4px;
+    }
+
+    .chip {
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 2px solid var(--ink);
+      background: var(--yellow-soft);
+    }
+
+    .chip:nth-child(2) {
+      background: var(--blue-soft);
+      transform: rotate(-1.5deg);
+    }
+
+    .chip:nth-child(3) {
+      background: var(--green-soft);
+      transform: rotate(1.2deg);
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      border: 1.5px solid var(--ink);
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .pill.done {
+      background: var(--green);
+    }
+
+    .pill.part {
+      background: var(--yellow);
+    }
+
+    .pill.new {
+      background: #fff;
+    }
+
+    .pill.lock {
+      background: #efeae7;
+      color: var(--ink-faint);
+      border-color: #d8d2ce;
+    }
+
+    .pill.alert {
+      background: var(--terra);
+      color: #fff;
+    }
+
+    .doodle {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    /* ---- player strip ---- */
+    .player {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+      margin: 6px 0 22px;
+    }
+
+    .kpi {
+      flex: 1;
+      min-width: 120px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 13px;
+      background: var(--blue-soft);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .kpi b {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .kpi span {
+      font-size: 11.5px;
+      color: var(--ink-faint);
+    }
+
+    .kpi:nth-child(2) {
+      background: var(--yellow-soft);
+    }
+
+    .kpi:nth-child(3) {
+      background: var(--green-soft);
+    }
+
+    /* ---- world map ---- */
+    .worlds {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .world {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      background: #fff;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .world.locked {
+      border-color: #d8d2ce;
+      box-shadow: 0 4px 0 #d8d2ce;
+      background: #fcfaf9;
+    }
+
+    .world.locked h3,
+    .world.locked .topic {
+      color: var(--ink-faint);
+    }
+
+    .world .n {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+      transform: rotate(-3deg);
+    }
+
+    .world.locked .n {
+      border-color: #d8d2ce;
+      background: #efeae7 !important;
+      color: var(--ink-faint);
+    }
+
+    .world h3 {
+      margin: 0 0 3px;
+    }
+
+    .world .topic {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .world .corner {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+    }
+
+    .world.open {
+      background: var(--orange-soft);
+    }
+
+    .steps {
+      display: flex;
+      gap: 6px;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 2px;
+      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--ink-faint);
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .step b {
+      display: block;
+      font-size: 14px;
+    }
+
+    .step.done {
+      background: var(--green);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .step.now {
+      background: var(--orange);
+      border-color: var(--ink);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .step[disabled] {
+      cursor: not-allowed;
+      opacity: .6;
+    }
+
+    /* ---- level ---- */
+    .lvl-head {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 10px 0 12px;
+      margin-bottom: 12px;
+    }
+
+    .lvl-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .lvl-meta .clock {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    .lvl-meta .btn {
+      white-space: nowrap;
+    }
+
+    .mission {
+      margin-bottom: 14px;
+    }
+
+    .term {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 99px;
+      border: 2px solid var(--ink);
+      background: var(--yellow-soft);
+      margin: 2px 4px 2px 0;
+    }
+
+    .term i {
+      font-style: normal;
+      color: var(--ink-faint);
+      font-weight: 500;
+    }
+
+    .banner {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin: 0 0 12px;
+      background: var(--terra-soft);
+      font-size: 14.5px;
+      font-weight: 600;
+      animation: drop .35s cubic-bezier(.2, .7, .3, 1.4);
+    }
+
+    @keyframes drop {
+      from {
+        transform: translateY(-8px);
+        opacity: 0;
+      }
+    }
+
+    .board {
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 0 var(--ink);
+      background: #fffdfb radial-gradient(#e9e2de 1.2px, transparent 1.3px) 0 0/22px 22px;
+    }
+
+    .board svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* svg parts */
+    .edge .hit {
+      stroke: transparent;
+      stroke-width: 40;
+      stroke-linecap: round;
+      cursor: pointer;
+    }
+
+    .edge .road {
+      stroke: var(--ink);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      transition: stroke .12s;
+    }
+
+    .edge:hover .road {
+      stroke: var(--orange);
+    }
+
+    .edge .route-o {
+      stroke: var(--ink);
+      stroke-width: 13;
+      stroke-linecap: round;
+    }
+
+    .edge .route {
+      stroke: var(--orange);
+      stroke-width: 8;
+      stroke-linecap: round;
+    }
+
+    .edge.closed .road {
+      stroke: var(--terra);
+      stroke-dasharray: 9 9;
+    }
+
+    .edge.closed .hit {
+      cursor: not-allowed;
+    }
+
+    .overlay {
+      stroke: var(--blue);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 1 14;
+      fill: none;
+      pointer-events: none;
+    }
+
+    .lbl rect {
+      fill: #fff;
+      stroke: var(--ink);
+      stroke-width: 2;
+    }
+
+    .lbl.on rect {
+      fill: var(--yellow);
+    }
+
+    .lbl.closed rect {
+      fill: var(--terra-soft);
+      stroke: var(--terra);
+    }
+
+    .lbl text {
+      font: 700 13px "DM Sans", sans-serif;
+      fill: var(--ink);
+    }
+
+    .lbl text .dim {
+      fill: var(--ink-faint);
+      font-weight: 500;
+    }
+
+    .lbl {
+      cursor: pointer;
+    }
+
+    .town {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .town .shadow {
+      fill: var(--ink);
+    }
+
+    .town .dot {
+      fill: #fff;
+      stroke: var(--ink);
+      stroke-width: 2.5;
+      transition: fill .15s;
+    }
+
+    .town.visited .dot {
+      fill: var(--yellow);
+    }
+
+    .town.start .dot {
+      fill: var(--green);
+    }
+
+    .town.end .dot {
+      fill: var(--terra);
+    }
+
+    .town:focus-visible .dot {
+      stroke: var(--orange);
+      stroke-width: 4;
+    }
+
+    .town .name {
+      font: 700 13px "DM Sans", sans-serif;
+      fill: var(--ink);
+      paint-order: stroke;
+      stroke: #fffdfb;
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    .town .tag {
+      font: 700 9.5px "DM Sans", sans-serif;
+      fill: var(--ink);
+      letter-spacing: .06em;
+    }
+
+    .ring {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 3;
+      animation: ring 1.4s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes ring {
+      from {
+        transform: scale(1);
+        opacity: .9;
+      }
+
+      to {
+        transform: scale(1.7);
+        opacity: 0;
+      }
+    }
+
+    .star {
+      fill: none;
+      stroke: var(--yellow);
+      stroke-width: 5;
+      stroke-dasharray: 4 5;
+    }
+
+    .lorry {
+      font-size: 24px;
+      pointer-events: none;
+    }
+
+    .shake {
+      animation: shake .38s;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes shake {
+
+      20%,
+      60% {
+        transform: translateX(-5px);
+      }
+
+      40%,
+      80% {
+        transform: translateX(5px);
+      }
+    }
+
+    .readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin: 16px 2px 4px;
+    }
+
+    .readout .trail {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .readout .total {
+      font-family: "Fraunces", serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readout .total small {
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-faint);
+    }
+
+    .say {
+      min-height: 24px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 2px 2px 12px;
+    }
+
+    .say.warn {
+      color: #a4462a;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .controls .grow {
+      flex: 1;
+    }
+
+    .note {
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 17px 19px;
+      margin: 16px 0 0;
+      background: var(--blue-soft);
+    }
+
+    .note.ok {
+      background: var(--green-soft);
+    }
+
+    .note.warn {
+      background: var(--yellow-soft);
+    }
+
+    .note.hot {
+      background: var(--terra-soft);
+    }
+
+    .note h3 {
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+
+    .note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .opts {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .opt {
+      appearance: none;
+      text-align: left;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 15px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform .08s, box-shadow .08s;
+    }
+
+    .opt:hover:not([disabled]) {
+      background: var(--orange-soft);
+    }
+
+    .opt:active:not([disabled]) {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .opt[disabled] {
+      cursor: default;
+      opacity: .55;
+    }
+
+    .opt.right {
+      background: var(--green);
+      opacity: 1;
+    }
+
+    .opt.wrong {
+      background: var(--terra-soft);
+      opacity: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 4px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      font-weight: 700;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr.best td {
+      background: var(--green-soft);
+      font-weight: 700;
+    }
+
+    .xp-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+    }
+
+    .xp-row:last-child {
+      border-bottom: 0;
+    }
+
+    .xp-row b {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .xp-row.zero {
+      color: var(--ink-faint);
+    }
+
+    .xp-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--line);
+    }
+
+    .xp-total b {
+      font-family: "Fraunces", serif;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    /* ---- discover ---- */
+    .badge {
+      display: inline-block;
+      background: var(--green);
+      border: 2px solid var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+      transform: rotate(-2deg);
+    }
+
+    .terms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tcard {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 13px 15px;
+      background: #fff;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .tcard b {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    .tcard i {
+      display: block;
+      font-style: normal;
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tcard span {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .tcard:nth-child(2) {
+      background: var(--yellow-soft);
+    }
+
+    .tcard:nth-child(3) {
+      background: var(--green-soft);
+    }
+
+    /* ---- progress ---- */
+    .m-bar {
+      height: 16px;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      background: #fff;
+      overflow: hidden;
+      margin: 6px 0 3px;
+    }
+
+    .m-bar i {
+      display: block;
+      height: 100%;
+      background: var(--orange);
+    }
+
+    .m-bar i.warn {
+      background: var(--terra);
+    }
+
+    .lrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .lrow:last-child {
+      border-bottom: 0;
+    }
+
+    .lrow .trail {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      letter-spacing: .04em;
+    }
+
+    .badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bdg {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 11px 13px;
+      background: var(--yellow-soft);
+      font-size: 13px;
+    }
+
+    .bdg b {
+      display: block;
+      font-size: 14px;
+    }
+
+    .bdg span {
+      color: var(--ink-soft);
+    }
+
+    .bdg.off {
+      border-color: #d8d2ce;
+      background: #fcfaf9;
+      color: var(--ink-faint);
+    }
+
+    .bdg.off b,
+    .bdg.off span {
+      color: var(--ink-faint);
+    }
+
+    .sec-title {
+      font-family: "Fraunces", serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 32px 0 6px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) rotate(-1.5deg);
+      z-index: 50;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--ink);
+      max-width: calc(100% - 32px);
+      animation: drop .35s cubic-bezier(.2, .7, .3, 1.4);
+    }
+
+    /* ---- World 1, World 4, Boss (play.js) ---- */
+    .edge.off .road {
+      stroke: #cdc5c0;
+      stroke-dasharray: 7 7;
+    }
+
+    .edge.off:hover .road {
+      stroke: var(--orange);
+    }
+
+    .lbl.off rect {
+      fill: #faf7f5;
+      stroke: #cdc5c0;
+    }
+
+    .lbl.off text {
+      fill: var(--ink-soft);
+    }
+
+    .lbl.on rect {
+      fill: var(--yellow);
+    }
+
+    .edge.bad .route {
+      stroke: var(--terra);
+    }
+
+    .lbl.bad rect {
+      fill: var(--terra-soft);
+      stroke: var(--terra);
+    }
+
+    .edge.ovl .road {
+      stroke: var(--blue);
+      stroke-width: 7;
+      stroke-dasharray: 1 13;
+    }
+
+    .arrow {
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    .edge.on .arrow {
+      fill: var(--ink);
+    }
+
+    .town.flag .dot {
+      fill: var(--yellow);
+    }
+
+    .town.picked .dot {
+      fill: var(--orange);
+    }
+
+    .town.hintn .dot {
+      stroke: var(--yellow);
+      stroke-width: 6;
+    }
+
+    .town .tag {
+      font-size: 12px;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tool {
+      appearance: none;
+      text-align: left;
+      font: inherit;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: #fff;
+      padding: 11px 13px;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 10px;
+      align-items: center;
+    }
+
+    .tool:hover {
+      background: var(--orange-soft);
+    }
+
+    .tool:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .tool .ti {
+      font-size: 24px;
+      grid-row: span 2;
+    }
+
+    .tool b {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .tool span:last-child {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .bosscard.open {
+      background: var(--yellow-soft);
+    }
+
+    .bosscard .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* ---- World 5, World 6, class board ---- */
+    .edge.used .road {
+      stroke: var(--orange);
+      stroke-width: 6;
+      stroke-dasharray: 11 7;
+    }
+
+    .lbl.used rect {
+      fill: var(--orange-soft);
+    }
+
+    .edge.clash .road {
+      stroke: var(--terra);
+      stroke-width: 6;
+    }
+
+    .town.s1 .dot {
+      fill: #ee6c34;
+    }
+
+    .town.s2 .dot {
+      fill: #7ca3f9;
+    }
+
+    .town.s3 .dot {
+      fill: #a2dd70;
+    }
+
+    .town.s4 .dot {
+      fill: #ffd54a;
+    }
+
+    .palette {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot {
+      appearance: none;
+      font: inherit;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 6px 12px;
+      cursor: pointer;
+      display: grid;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .slot b {
+      font-size: 16px;
+    }
+
+    .slot span {
+      font-size: 11.5px;
+    }
+
+    .slot.s1 {
+      background: #ee6c34;
+    }
+
+    .slot.s2 {
+      background: #7ca3f9;
+    }
+
+    .slot.s3 {
+      background: #a2dd70;
+    }
+
+    .slot.s4 {
+      background: #ffd54a;
+    }
+
+    .slot.on {
+      box-shadow: 0 4px 0 var(--ink);
+      transform: translateY(-3px);
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .grid2b {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .lrow.me {
+      background: var(--yellow-soft);
+      border-radius: 8px;
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .grid2b {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---- Pre-test / post-test / survey ---- */
+    .testcard {
+      background: var(--green-soft);
+      grid-column: 1 / -1;
+    }
+
+    .trow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .tprog {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 12px 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .tprog .progress {
+      height: 12px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .tprog .progress>i {
+      display: block;
+      height: 100%;
+      background: var(--orange);
+      transition: width .35s;
+    }
+
+    .qn {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transform: rotate(-3deg);
+    }
+
+    .tdiag {
+      margin: 14px 0 4px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: #fffdfb;
+    }
+
+    .tdiag svg {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    input.tnum {
+      width: 110px;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    input.tnum:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    .opt.chosen {
+      background: var(--orange);
+    }
+
+    .lk {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lk p {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .lk-key {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Caveat", cursive;
+      font-size: 18px;
+      color: var(--ink-faint);
+      border-bottom: 2px dashed var(--line);
+      padding-bottom: 8px;
+    }
+
+    .scale {
+      display: flex;
+      gap: 7px;
+    }
+
+    .scale button {
+      flex: 1;
+      height: 46px;
+      border: 2px solid var(--line);
+      background: #fff;
+      border-radius: 11px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      cursor: pointer;
+    }
+
+    .scale button:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .scale button.on {
+      background: var(--orange);
+      border-color: var(--ink);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15px;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    /* ---- World 2: Graph Detective ---- */
+    .ask {
+      background: var(--yellow-soft);
+      margin: 16px 0 6px;
+    }
+
+    .tpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 260px;
+      margin-top: 12px;
+    }
+
+    .tpad button {
+      height: 46px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .tpad button:active {
+      background: var(--orange);
+    }
+
+    .got-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      background: var(--yellow);
+    }
+
+    .pad {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .pad button {
+      width: 50px;
+      height: 50px;
+      border: 2px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all .12s;
+    }
+
+    .pad button:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .pad button:active {
+      background: var(--orange);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    ol.clues {
+      margin: 10px 0 0;
+      padding-left: 22px;
+      color: var(--ink);
+      font-size: 15.5px;
+    }
+
+    ol.clues li {
+      margin-bottom: 4px;
+    }
+
+    svg path {
+      fill: none;
+    }
+
+    .edge.hl .road {
+      stroke: var(--orange);
+      stroke-width: 7;
+    }
+
+    .edge.found .road {
+      stroke: #3f7a1f;
+      stroke-width: 6;
+    }
+
+    .town.dim {
+      opacity: .28;
+    }
+
+    .town.found .dot {
+      fill: var(--green);
+    }
+
+    .town.ask .dot {
+      fill: var(--yellow);
+    }
+
+    .deg rect {
+      fill: var(--yellow);
+      stroke: var(--ink);
+      stroke-width: 1.5;
+    }
+
+    .deg text {
+      font: 700 11.5px "DM Sans", sans-serif;
+      fill: var(--ink);
+    }
+
+    /* World 2: the clue that ruled out the last place tapped */
+    ol.clues li.fail {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* World 2 rebuild (study build): numbers on corridors as they are counted,
+       clue tags on the places the clues name, the clue a tapped place failed,
+       the ✓ / ✗ check beside each clue, and the worked example before Level 1 */
+    .tally-mark rect { fill: #3f7a1f; stroke: var(--ink); stroke-width: 1.5; }
+    .tally-mark text { font: 800 13px "DM Sans", sans-serif; fill: #fff; pointer-events: none; }
+    .tally-mark { pointer-events: none; }
+    .tally-at rect { fill: #3f7a1f; stroke: var(--ink); stroke-width: 1.5; }
+    .tally-at text { font: 800 13px "DM Sans", sans-serif; fill: #fff; }
+    .tally-at { pointer-events: none; }
+    @media (prefers-reduced-motion: no-preference) { ol.clues li.fail { animation: clue-flash 1.2s ease-out 2; } }
+    @keyframes clue-flash { 0%, 100% { background: transparent; } 40% { background: var(--orange-soft); } }
+    .clue-tag rect { fill: var(--blue-soft, #eaf0fe); stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+    .clue-tag text { font: 700 11.5px "DM Sans", sans-serif; fill: var(--ink); }
+    .clue-bad rect { fill: var(--orange); stroke: var(--ink); stroke-width: 1.5; }
+    .clue-bad text { font: 800 12px "DM Sans", sans-serif; fill: var(--ink); }
+    .clue-tag, .clue-bad { pointer-events: none; }
+    .clue-chk { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .clue-chk.ok { background: var(--green-soft, #eef8e6); color: #2f5f15; }
+    .clue-chk.no { background: var(--orange-soft, #fdeee7); color: #b4441a; }
+    svg.mini.ex { max-width: 440px; }
+    .ex-road { stroke: #c9c1b8; stroke-width: 4; fill: none; }
+    .ex-road.on { stroke: #3f7a1f; stroke-width: 5; }
+    .ex-road.now { stroke: var(--orange); stroke-width: 7; }
+    .ex-other { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+    .ex-num circle { fill: #3f7a1f; stroke: var(--ink); stroke-width: 1.5; }
+    .ex-num text { font: 800 11px "DM Sans", sans-serif; fill: #fff; }
+
+    /* World 2, Level 3: small loop / twin-corridor explainer */
+    .intro2 {
+      border-bottom: 1px dashed var(--line, #ccc);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+
+    svg.mini {
+      width: 100%;
+      max-width: 360px;
+      display: block;
+      margin: 6px 0 0;
+    }
+
+    .mini-road {
+      stroke: var(--ink);
+      stroke-width: 3;
+      fill: none;
+    }
+
+    .mini-dot {
+      fill: var(--yellow);
+      stroke: var(--ink);
+      stroke-width: 2;
+    }
+
+    .mini-lab {
+      font: 600 12px "DM Sans", sans-serif;
+      fill: var(--ink);
+    }
+
+    .mini-plus {
+      font: 800 15px "DM Sans", sans-serif;
+      fill: var(--orange);
+    }
+
+    .disc-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    .degtab td,
+    .degtab th {
+      padding: 7px 10px;
+    }
+
+    .degtab tr.sum td {
+      font-weight: 700;
+      border-top: 2px dashed var(--line);
+    }
+
+    input.cell {
+      width: 52px;
+      padding: 7px 8px;
+      text-align: center;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    input.cell:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    input.cell.ok {
+      background: var(--green-soft);
+      border-color: #3f7a1f;
+    }
+
+    input.cell.bad {
+      border-color: var(--terra);
+      background: var(--terra-soft);
+    }
+
+    @media (max-width:600px) {
+      .disc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wrap {
+        padding: 12px 14px 64px;
+      }
+
+      .card {
+        padding: 22px 17px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      .fields {
+        grid-template-columns: 1fr;
+      }
+
+      .readout .total {
+        font-size: 25px;
+      }
+
+      .controls .btn.sm {
+        padding: 8px 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="interface.css">
+  <link rel="stylesheet" href="trail.css">
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <a class="brand" href="./">GRAPH <i>QUEST</i></a>
+      <div class="toplinks">
+        <a class="tlink" href="../" id="lnk-tool">← GraphTheory</a>
+        <button class="tlink hidden" id="nav-map"></button>
+        <button class="tlink hidden" id="nav-progress"></button>
+        <button class="tlink" id="nav-help"></button>
+        <button class="tlink" id="btn-sound"></button>
+        <button class="tlink" id="btn-lang">BM</button>
+      </div>
+    </div>
+
+    <!-- ============ ENTRY ============ -->
+    <section id="screen-entry" class="card hidden" style="position:relative;overflow:hidden;">
+      <div class="entry-copy">
+      <div class="kicker" id="entry-kicker"></div>
+      <h1 id="entry-title"></h1>
+      <p id="entry-lede" style="font-size:17px;"></p>
+      <div class="chips">
+        <span class="chip" id="chip-1"></span><span class="chip" id="chip-2"></span><span class="chip"
+          id="chip-3"></span>
+      </div>
+      <ol class="entry-guide" id="entry-guide"></ol>
+      </div>
+      <div class="quest-art" aria-hidden="true">
+        <span class="art-label">GRAPH QUEST / 01</span>
+        <svg viewBox="0 0 400 270" fill="none">
+          <path d="M58 185L142 65L238 150L342 58M58 185L238 150L330 235M142 65L342 58L330 235" stroke="#8d867e" stroke-width="3" stroke-dasharray="7 8"/>
+          <path d="M58 185L142 65L238 150L342 58" stroke="#ee6c34" stroke-width="9" stroke-linejoin="round"/>
+          <g stroke="#17130c" stroke-width="5">
+            <circle cx="58" cy="185" r="22" fill="#a2dd70"/><circle cx="142" cy="65" r="22" fill="#ee6c34"/>
+            <circle cx="238" cy="150" r="22" fill="#ee6c34"/><circle cx="342" cy="58" r="27" fill="#f8fafc"/>
+            <circle cx="330" cy="235" r="18" fill="#7ca3f9"/>
+          </g>
+          <path d="M332 58l7 7 13-15" stroke="#17130c" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="art-caption" id="art-caption"></div>
+      </div>
+      <div class="entry-join">
+      <h2 id="join-title"></h2>
+      <div class="fields">
+        <div>
+          <label class="fld" for="in-class" id="lbl-class"></label>
+          <input type="text" id="in-class" placeholder="4S1" autocomplete="off" spellcheck="false" maxlength="20">
+        </div>
+        <div>
+          <label class="fld" for="in-group" id="lbl-group"></label>
+          <input type="text" id="in-group" placeholder="Melur" autocomplete="off" spellcheck="false" maxlength="20">
+        </div>
+        <div class="fld-wide">
+          <label class="fld" for="in-reg" id="lbl-reg"></label>
+          <input type="text" id="in-reg" placeholder="17 / Aina Sofea" autocomplete="off" spellcheck="false" maxlength="40">
+        </div>
+      </div>
+      <p class="team-note" id="entry-team"></p>
+      <p class="muted" id="entry-privacy" style="margin-bottom:22px;"></p>
+      <p id="entry-error" class="entry-error" role="alert"></p>
+      <button class="btn" id="btn-enter"></button>
+      <button class="btn ghost sm" id="btn-entry-help" style="margin-left:10px;"></button>
+      </div>
+    </section>
+
+    <!-- ============ MAP ============ -->
+    <section id="screen-map" class="hidden">
+      <div class="kicker" id="map-kicker"></div>
+      <h1 id="map-title"></h1>
+      <div class="player" id="player"></div>
+      <div id="test-banner"></div>
+      <div id="next-mission" class="next-mission"></div>
+      <div id="daily-card"></div>
+      <div id="isles-slot"></div>
+      <div id="depot-slot"></div>
+      <div class="map-section"><h2 id="worlds-title"></h2><span id="worlds-caption"></span></div>
+      <p id="map-guide" class="map-guide"></p>
+      <div id="map-reward" role="status" aria-live="polite"></div>
+      <div class="worlds" id="worlds"></div>
+      <div class="row" style="margin-top:24px;">
+        <button class="btn ghost sm" id="btn-progress"></button>
+        <button class="btn ghost sm" id="btn-switch"></button>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO PLAY ============ -->
+    <section id="screen-guide" class="hidden"></section>
+
+    <!-- ============ LEVEL ============ -->
+    <section id="screen-level" class="hidden">
+      <div class="lvl-head">
+        <div class="lvl-meta">
+          <button class="btn ghost sm" id="btn-map"></button>
+          <span id="lvl-where"></span>
+          <span class="clock" id="lvl-clock"></span>
+        </div>
+        <div class="steps" id="lvl-steps"></div>
+      </div>
+
+      <div class="mission">
+        <h2 id="lvl-title"></h2>
+        <p id="lvl-story" style="margin-bottom:8px;"></p>
+        <div id="lvl-terms"></div>
+      </div>
+
+      <div id="lvl-banner"></div>
+      <div class="board"><svg id="svg" viewBox="0 0 640 400" role="group"></svg></div>
+
+      <div class="dock">
+      <div class="readout">
+        <div class="trail" id="lvl-trail"></div>
+        <div class="total" id="lvl-total"></div>
+      </div>
+      <div class="say" id="say" role="status" aria-live="polite"></div>
+
+      <div class="controls" id="controls">
+        <button class="btn ghost sm" id="btn-undo"></button>
+        <button class="btn ghost sm" id="btn-reset"></button>
+        <button class="btn ghost sm" id="btn-hint"></button>
+        <button class="btn ghost sm" id="btn-learn"></button>
+        <span class="grow"></span>
+        <button class="btn" id="btn-send" disabled></button>
+      </div>
+      </div>
+
+      <div id="aid"></div>
+      <div id="panel"></div>
+    </section>
+
+    <!-- ============ DISCOVER ============ -->
+    <!-- ============ CASE (World 2) ============ -->
+    <section id="screen-case" class="hidden">
+      <div class="lvl-head">
+        <div class="lvl-meta">
+          <button class="btn ghost sm" id="c-map"></button>
+          <span id="c-where"></span>
+          <span class="clock" id="c-clock"></span>
+        </div>
+        <div class="steps" id="c-steps"></div>
+      </div>
+      <div class="mission">
+        <h2 id="c-title"></h2>
+        <p id="c-story" style="margin-bottom:8px;"></p>
+        <div id="c-terms"></div>
+      </div>
+      <div class="note ask" id="c-ask"></div>
+      <div class="board"><svg id="svg2" viewBox="0 0 640 400" role="group"></svg></div>
+      <div class="dock">
+      <div class="say" id="c-say" role="status" aria-live="polite"></div>
+      <div class="controls">
+        <button class="btn ghost sm" id="c-hint"></button>
+        <button class="btn ghost sm" id="c-learn"></button>
+      </div>
+      </div>
+      <div id="c-aid"></div>
+      <div id="c-panel"></div>
+    </section>
+
+    <section id="screen-discover" class="card hidden"></section>
+
+    <!-- ============ PLAY (World 1, World 4, Boss — play.js) ============ -->
+    <section id="screen-play" class="hidden"></section>
+
+    <!-- ============ PRE / POST TEST (tests.js) ============ -->
+    <section id="screen-test" class="hidden"></section>
+
+    <!-- ============ PROGRESS ============ -->
+    <section id="screen-progress" class="hidden"></section>
+
+    <!-- My Islands (isles.js): the archipelago that grows with the student's stars -->
+    <section id="screen-isles" class="hidden">
+      <div class="row isles-top"><button class="btn ghost sm" id="isles-back"></button><span class="grow"></span><button class="btn ghost sm" id="isles-replan-all"></button></div>
+      <div class="kicker" id="isles-kicker"></div>
+      <h1 id="isles-title"></h1>
+      <p class="map-guide" id="isles-lede"></p>
+      <div class="player" id="isles-stats"></div>
+      <div class="board isles-board"><svg id="isles-svg" viewBox="0 0 800 520" role="group"></svg></div>
+      <div id="isles-panel" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Delivery Company (depot.js): shortest-route orders, the daily job beside My Islands -->
+    <section id="screen-depot" class="hidden">
+      <div class="row isles-top"><button class="btn ghost sm" id="depot-back"></button></div>
+      <div class="kicker" id="depot-kicker"></div>
+      <h1 id="depot-title"></h1>
+      <p class="map-guide" id="depot-lede"></p>
+      <div class="player" id="depot-stats"></div>
+      <div class="board depot-board"><svg id="depot-svg" viewBox="0 0 800 520" role="group"></svg></div>
+      <div id="depot-panel" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer style="text-align:center;font-size:12px;color:var(--ink-faint);margin-top:48px;">
+      <span class="page-counter" data-page-counter hidden></span>
+      <div style="margin-top:8px;" id="teacher-link"><a href="teacher.html" style="color:inherit;">For teachers · Untuk guru</a></div>
+    </footer>
+  </div>
+
+  <script src="../counter.js" defer></script>
+  <script src="labels.js"></script>
+  <script src="graph.js"></script>
+  <script src="study.js"></script>
+  <script src="adventure.js"></script>
+  <script src="sound.js"></script>
+  <script src="play.js"></script>
+  <script src="studylevels.js"></script>
+  <script src="lives.js"></script>
+  <script src="fun.js"></script>
+  <script src="trail.js"></script>
+  <script src="isles.js"></script>
+  <script src="depot.js"></script>
+  <script src="world1.js"></script>
+  <script src="world2.js"></script>
+  <script src="world4.js"></script>
+  <script src="world5.js"></script>
+  <script src="world6.js"></script>
+  <script src="boss.js"></script>
+  <script src="learn-offer.js"></script>
+  <script src="tests.js"></script>
+  <!-- The game itself. It is kept as text and started by the small script after it, only when every file
+       above has arrived (a weak connection can drop one). Nothing in it runs before that check. -->
+  <script type="text/plain" id="gq-main">
+    /* ============================================================
+       1. CONFIG  —  paste your Apps Script Web App URL here
+       ============================================================ */
+    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzfqG4lKu-Q8FJ5xT8I46_xaXgT-WDPqHfpdvq5FzxpoC17XGZtQ18ToXBkObBTwayX/exec';
+
+    const E = GraphEngine;
+    // study mode keeps its own progress, so normal play on the same device can't skip the study pre-test
+    // (study.v2 = the 16-level route; the key of the unreleased 13-level build, study.v1, is never read)
+    const STORE = window.STUDY && STUDY.on ? 'graphquest.study.v2' : 'graphquest.v1';
+    const LANG_KEY = 'graphtheory-lang';          // shared with the GraphTheory tool
+
+    /* ============================================================
+       2. LANGUAGE
+       Every string exists in both. Graph terms follow the
+       GraphTheory tool: bucu, tepi, darjah, pemberat, laluan terpendek.
+       ============================================================ */
+    let LANG = 'en';
+    try { const s = localStorage.getItem(LANG_KEY); if (s === 'bm' || s === 'en') LANG = s; } catch (e) { }
+    const T = (en, bm) => LANG === 'bm' ? bm : en;
+
+    /* ============================================================
+       3. CONTENT — World 3, Shortest Path Race
+       Every level was run through the solver: one best route each.
+       ============================================================ */
+    const n = (id, name, x, y) => ({ id, name, x, y });
+    const ed = (a, b, w, m) => m == null ? { a, b, w } : { a, b, w, m };
+
+    const LEVELS = [
+      {
+        title: ['4 towns', '4 pekan'], target: 45,
+        story: ['Flood in Temerloh! A relief lorry must carry supplies to the relief centre (PPS) at Chenor. Every road shows its distance — its <b class="ink">weight</b>. Tap roads to build the shortest route.',
+          'Banjir di Temerloh! Sebuah lori bantuan mesti membawa bekalan ke Pusat Pemindahan Sementara (PPS) di Chenor. Setiap jalan menunjukkan jaraknya, iaitu <b class="ink">pemberat</b>nya. Ketik jalan untuk membina laluan terpendek.'],
+        terms: true,
+        g: {
+          nodes: [n('S', 'Temerloh', 80, 200), n('A', 'Mentakab', 300, 90), n('B', 'Kuala Krau', 300, 310), n('T', 'PPS Chenor', 550, 200)],
+          edges: [ed('S', 'A', 8), ed('S', 'B', 14), ed('A', 'T', 22), ed('B', 'T', 9), ed('A', 'B', 7)]
+        }
+      },
+
+      {
+        title: ['6 towns', '6 pekan'], target: 75,
+        story: ['The water is rising towards Jerantut. Six towns, many roads. Find the shortest road distance to the PPS.',
+          'Air semakin naik ke arah Jerantut. Terdapat enam pekan dan banyak jalan. Cari jarak jalan terpendek ke PPS.'],
+        g: {
+          nodes: [n('S', 'Temerloh', 70, 210), n('M', 'Mentakab', 220, 90), n('K', 'Kuala Krau', 220, 330),
+          n('L', 'Lanchang', 390, 110), n('D', 'Kerdau', 390, 300), n('T', 'PPS Jerantut', 560, 200)],
+          edges: [ed('S', 'M', 6), ed('S', 'K', 12), ed('M', 'L', 10), ed('K', 'D', 7), ed('L', 'T', 15),
+          ed('D', 'T', 11), ed('L', 'D', 5), ed('S', 'L', 29)]
+        }
+      },
+
+      {
+        title: ['Road closed!', 'Jalan ditutup!'], target: 90, close: 6,
+        story: ['Heading for the PPS at Maran. Listen for the news — roads can flood while the lorry is on its way.',
+          'Lori sedang menuju ke PPS di Maran. Dengar berita kerana jalan boleh dinaiki air semasa lori dalam perjalanan.'],
+        g: {
+          nodes: [n('S', 'Temerloh', 70, 200), n('A', 'Sanggang', 210, 70), n('B', 'Kuala Krau', 210, 330),
+          n('C', 'Chenor', 360, 200), n('D', 'Kerdau', 480, 80), n('T', 'PPS Maran', 590, 270)],
+          edges: [ed('S', 'A', 9), ed('S', 'B', 11), ed('A', 'C', 8), ed('B', 'C', 7), ed('A', 'D', 20),
+          ed('C', 'D', 9), ed('C', 'T', 14), ed('D', 'T', 12), ed('B', 'T', 26)]
+        }
+      },
+
+      {
+        title: ['Fastest, not shortest', 'Paling pantas, bukan terpendek'], target: 90, key: 'm',
+        story: ['The PPS at Triang needs medicine urgently. Each road now shows <b class="ink">km and minutes</b>. The highway is longer but faster. This time find the <b class="ink">fastest</b> route — add up the minutes.',
+          'PPS di Triang memerlukan ubat dengan segera. Setiap jalan kini menunjukkan <b class="ink">km dan minit</b>. Lebuh raya lebih jauh tetapi lebih laju. Kali ini, cari laluan <b class="ink">paling pantas</b> dengan menjumlahkan minit.'],
+        g: {
+          nodes: [n('S', 'Temerloh', 70, 200), n('A', 'Mentakab', 220, 80), n('B', 'Lanchang', 220, 320),
+          n('C', 'Kerdau', 400, 80), n('D', 'Bera', 400, 320), n('T', 'PPS Triang', 570, 200)],
+          edges: [ed('S', 'A', 10, 15), ed('A', 'C', 18, 30), ed('C', 'T', 14, 22), ed('S', 'B', 16, 14),
+          ed('B', 'D', 22, 16), ed('D', 'T', 15, 13), ed('A', 'B', 12, 14), ed('C', 'D', 10, 12)]
+        }
+      },
+
+      {
+        title: ['Random challenge', 'Cabaran rawak'], target: 120, random: true,
+        story: ['A new map every time you play. Shortest route to the PPS — no two games the same.',
+          'Anda akan mendapat peta baharu setiap kali bermain. Cari laluan terpendek ke PPS. Tiada dua permainan yang sama.']
+      }
+    ];
+
+    const TOWN_POOL = ['Mentakab', 'Lanchang', 'Kerdau', 'Kuala Krau', 'Sanggang', 'Chenor', 'Bera', 'Triang', 'Jengka', 'Kemayan', 'Karak', 'Mengkarak', 'Jenderak', 'Paya Pulai'];
+    const DEST_POOL = ['Maran', 'Jerantut', 'Chenor', 'Triang', 'Bera'];
+
+    const WORLDS = [
+      { n: 1, c: '--blue', name: ['Graph Maze', 'Labirin Graf'], topic: ['Paths and connectivity', 'Lorong dan keterkaitan'] },
+      { n: 2, c: '--yellow', name: ['Graph Detective', 'Detektif Graf'], topic: ['Degree and types of graph', 'Darjah dan jenis graf'] },
+      { n: 3, c: '--orange', name: ['Shortest Path Race', 'Perlumbaan Laluan Terpendek'], topic: ['Weighted graphs', 'Graf berpemberat'], open: true },
+      { n: 4, c: '--green', name: ['Build the Network', 'Bina Rangkaian'], topic: ['Trees and minimum total weight', 'Pokok dan jumlah pemberat minimum'] },
+      { n: 5, c: '--terra', name: ['Euler Escape', 'Lolos Euler'], topic: ['Bonus · Euler trails', 'Bonus · Surih Euler'], bonus: true },
+      { n: 6, c: '--blue', name: ['Colour Master', 'Pakar Warna'], topic: ['Bonus · Graph colouring', 'Bonus · Pewarnaan graf'], bonus: true }
+    ];
+
+    const RANKS = [['Novice', 'Pemula'], ['Graph Explorer', 'Penjelajah Graf'], ['Path Finder', 'Pencari Laluan'],
+    ['Network Builder', 'Pembina Rangkaian'], ['Graph Master', 'Pakar Graf'], ['Graph Legend', 'Lagenda Graf']];
+
+    const BADGES = [
+      { k: 'test_ready', name: ['Ready to Explore', 'Sedia Meneroka'], how: ['Finish the pre-test', 'Selesaikan ujian pra'] },
+      { k: 'first_connection', name: ['First Connection', 'Sambungan Pertama'], how: ['Finish your first level', 'Tamatkan tahap pertama anda'] },
+      { k: 'sharp_detective', name: ['Sharp Detective', 'Detektif Tajam'], how: ['5 cases without hints · World 2', '5 kes tanpa petunjuk · Dunia 2'] },
+      { k: 'road_master', name: ['Road Master', 'Raja Jalan'], how: ['5 best routes in a row', '5 laluan terbaik berturut-turut'] },
+      { k: 'budget_engineer', name: ['Budget Engineer', 'Jurutera Bajet'], how: ['3 networks at minimum cost · World 4', '3 rangkaian kos minimum · Dunia 4'] },
+      { k: 'euler_explorer', name: ['Euler Explorer', 'Penjelajah Euler'], how: ['Predict 5 escapes · World 5', 'Ramal 5 lolos · Dunia 5'] },
+      { k: 'exam_planner', name: ['Exam Planner', 'Perancang Peperiksaan'], how: ['3 timetables, fewest slots · World 6', '3 jadual, slot paling sedikit · Dunia 6'] },
+      { k: 'graph_legend', name: ['Graph Legend', 'Lagenda Graf'], how: ['Clear the Boss Level', 'Tamatkan Tahap Bos'] },
+      { k: 'team_player', name: ['Team Player', 'Pemain Pasukan'], how: ['Finish a class team challenge', 'Tamatkan cabaran pasukan kelas'] },
+      { k: 'test_done', name: ['Quest Complete', 'Pengembaraan Tamat'], how: ['Finish the post-test', 'Selesaikan ujian pasca'] },
+      { k: 'master_builder', name: ['Master Builder', 'Pembina Agung'], how: ['Link all 9 islands at the cheapest cost · My Islands', 'Hubungkan 9 pulau dengan kos termurah · Pulau Saya'] },
+      { k: 'logistics_pro', name: ['Logistics Pro', 'Pakar Logistik'], how: ['10 deliveries on the shortest route · Delivery Company', '10 penghantaran ikut laluan terpendek · Syarikat Penghantaran'] }
+    ];
+    const tt = pair => T(pair[0], pair[1]);
+
+    /* ============================================================
+       4. SAVED PROGRESS  (this device only)
+       ============================================================ */
+    function blank() { return { classCode: '', group: '', reg: '', best: {}, done: {}, streak: 0, stars: {}, daily: {}, badges: [], discovered: {}, attempts: [], sent: 0, tests: [], testsSent: 0 }; }
+    let st = blank();
+    try { const raw = localStorage.getItem(STORE); if (raw) st = Object.assign(blank(), JSON.parse(raw)); } catch (e) { }
+    function save() { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) { } }
+
+    /* A student is class code + name or register number (e.g. 4S1-17, 4S1-AINA SOFEA).
+       Only the part of the class code before a dash is used, as before, so
+       students who joined earlier keep the same code. The group (kumpulan) is
+       sent alongside and decides the team; it can change without a new code. */
+    const studentCode = () => st.classCode.split('-')[0] + '-' + st.reg;
+    const whoOf = code => code.slice(code.indexOf('-') + 1);
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const tidy = v => String(v || '').trim().replace(/\s+/g, ' ').toUpperCase();
+    const NAME_OK = /^[\p{L}\p{N}][\p{L}\p{N} .'@\/-]{0,39}$/u;
+    /* The playable worlds. Each has its levels and a start(i). World 3 lives in
+       this file; World 2 comes from world2.js. A world missing here shows as
+       "Coming soon" on the map. */
+    const WORLD = { 3: { levels: LEVELS, start: i => LEVELS[i].slv ? SLV.start(3, i, LEVELS) : startLevel(i), DRAW_LEVEL: window.SLV && SLV.DRAW_LEVEL } };
+    if (window.W1) WORLD[1] = W1;
+    if (window.W2) WORLD[2] = W2;
+    if (window.W4) WORLD[4] = W4;
+    if (window.W5) WORLD[5] = W5;
+    if (window.W6) WORLD[6] = W6;
+    const STUDY_ON = !!(window.STUDY && STUDY.on);
+    if (window.STUDY) STUDY.trim(WORLD);             // study mode: Worlds 1–4 cut to the 16-level study route
+    // a study session never starts on a route with a level missing (the levels are logged by their place on the route)
+    if (STUDY_ON && STUDY.routeMissing(WORLD).length) { GQBOOT.fail(); throw new Error('Graph Quest: the study route is not complete: ' + STUDY.routeMissing(WORLD).join(', ')); }
+    const BONUS_AFTER = 10;                          // bonus worlds open after this many core levels (study: after the post-test)
+    const coreTotal = () => [1, 2, 3, 4].reduce((a, w) => a + (WORLD[w] ? WORLD[w].levels.length : 0), 0);
+    const coreCleared = () => [1, 2, 3, 4].reduce((a, w) => a + (WORLD[w] ? WORLD[w].levels.filter((_, i) => st.done[w + '-' + (i + 1)]).length : 0), 0);
+    const bonusOpen = () => STUDY_ON ? STUDY.free() : coreCleared() >= BONUS_AFTER;
+    if (window.BOSS) WORLD[7] = BOSS;               // the Boss Level is stored as world 7
+    /* Hearts refill when a level is opened (lives.js; does nothing unless lives are on). */
+    if (window.LIVES) Object.keys(WORLD).forEach(w => {
+      const start = WORLD[w].start;
+      WORLD[w] = Object.assign({}, WORLD[w], { start: i => { LIVES.begin(+w, i + 1); start(i); } });
+    });
+    /* The Learn offer counts wrong tries afresh each time a level opens (learn-offer.js). */
+    if (window.LEARNOFFER) Object.keys(WORLD).forEach(w => {
+      const start = WORLD[w].start;
+      WORLD[w] = Object.assign({}, WORLD[w], { start: i => { LEARNOFFER.begin(+w, i + 1); start(i); } });
+    });
+    /* Study mode: no level starts while a test is due (the pre-test, or the post-test once it has opened). */
+    if (STUDY_ON) Object.keys(WORLD).forEach(w => {
+      const start = WORLD[w].start;
+      WORLD[w] = Object.assign({}, WORLD[w], { start: i => { if (!testFirst('map')) start(i); } });
+    });
+    const levelsOf = w => WORLD[w].levels;
+
+    const lvKey = (w, i) => w + '-' + (i + 1);
+    function totalXP() {
+      let x = Object.values(st.best).reduce((a, b) => a + b, 0);
+      x += 20 * Object.keys(st.discovered).filter(k => st.discovered[k]).length;
+      return x;
+    }
+    const rankOf = xp => Math.min(Math.floor(xp / 500), RANKS.length - 1);
+    if (st.rankSeen == null) st.rankSeen = rankOf(totalXP());
+    const mastery = w => levelsOf(w).reduce((a, _, i) => a + (st.best[lvKey(w, i)] || 0), 0) / levelsOf(w).length;
+    const unlocked = (w, i) => i === 0 || !!st.done[lvKey(w, i - 1)];
+
+    /* ============================================================
+       5. SCREENS
+       ============================================================ */
+    const $ = id => document.getElementById(id);
+    const SCREENS = ['entry', 'map', 'guide', 'level', 'case', 'play', 'discover', 'progress', 'test', 'isles', 'depot'];
+    let current = 'entry';
+    /* Study mode: both tests are compulsory. Before the pre-test only the join screen opens;
+       once the post-test has opened, a level in play can be finished or left, My progress can be read,
+       and every other screen leads to the post-test. */
+    const IN_LEVEL = ['level', 'case', 'play'];
+    function testFirst(name) {
+      if (!STUDY_ON || !window.GQT || name === 'test' || name === 'entry') return false;
+      const k = GQT.due();
+      if (!k || (k === 'post' && (name === 'progress' || IN_LEVEL.includes(name)))) return false;
+      return GQT.enforce(() => (st.guideSeen ? (renderMap(), show('map')) : openGuide(true)));
+    }
+    function show(name) {
+      if (testFirst(name)) return;
+      if (name !== 'guide' && typeof stopTour === 'function') stopTour();
+      current = name;
+      SCREENS.forEach(s => $('screen-' + s).classList.toggle('hidden', s !== name));
+      updateNavigation();
+      if (window.LIVES) LIVES.render();
+      if (window.LEARNOFFER) LEARNOFFER.hide();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (window.TRAIL) TRAIL.onShow(name);          // the look of the screen only (trail.js)
+      requestAnimationFrame(() => {
+        const heading = $('screen-' + name).querySelector('h1, h2');
+        if (current === name && heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      });
+    }
+
+    function updateNavigation() {
+      const visible = st.classCode && !['entry', 'test'].includes(current);
+      $('nav-map').classList.toggle('hidden', !visible);
+      $('nav-progress').classList.toggle('hidden', !visible);
+      $('nav-map').textContent = T('Map', 'Peta');
+      $('nav-progress').textContent = T('My progress', 'Kemajuan saya');
+      $('nav-help').classList.toggle('hidden', current === 'test');
+      $('nav-help').textContent = T('How to play', 'Cara bermain');
+      $('nav-help').setAttribute('aria-label', T('How to play', 'Cara bermain'));
+      $('nav-help').setAttribute('aria-current', current === 'guide' ? 'page' : 'false');
+      $('nav-map').setAttribute('aria-current', current === 'map' ? 'page' : 'false');
+      $('nav-progress').setAttribute('aria-current', current === 'progress' ? 'page' : 'false');
+    }
+    $('nav-map').addEventListener('click', () => { renderMap(); show('map'); });
+    $('nav-progress').addEventListener('click', () => { renderProgress(); show('progress'); });
+    $('nav-help').addEventListener('click', () => openGuide(false));
+
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast'; t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2800);
+    }
+
+    /* ---------- language toggle ---------- */
+    function applyLang() {
+      document.documentElement.lang = LANG === 'bm' ? 'ms' : 'en';
+      $('btn-lang').textContent = LANG === 'bm' ? 'EN' : 'BM';
+      $('btn-lang').setAttribute('aria-label', T('Tukar ke Bahasa Melayu', 'Switch to English'));
+      $('lnk-tool').textContent = '← GraphTheory';
+      soundButton();
+      updateNavigation();
+      ({ entry: renderEntry, map: renderMap, level: renderLevelAll, case: () => W2.render(), play: () => PLAY.rerender(), discover: renderDiscover, progress: renderProgress, test: () => GQT.render(), guide: renderGuide, isles: () => ISLES.render(), depot: () => DEPOT.render() })[current]();
+      if (window.TRAIL) TRAIL.lang();
+    }
+    function soundButton() {
+      $('btn-sound').textContent = SFX.on ? '🔊' : '🔇';
+      $('btn-sound').setAttribute('aria-pressed', String(SFX.on));
+      $('btn-sound').setAttribute('aria-label', SFX.on ? T('Sound on — tap to mute', 'Bunyi hidup — ketik untuk senyap') : T('Sound off — tap to turn on', 'Bunyi mati — ketik untuk hidupkan'));
+      $('btn-sound').title = $('btn-sound').getAttribute('aria-label');
+    }
+    $('btn-sound').addEventListener('click', () => { SFX.toggle(); soundButton(); if (!SFX.on && window.speechSynthesis) speechSynthesis.cancel(); });
+
+    $('btn-lang').addEventListener('click', () => {
+      const entryValues = current === 'entry' ? [$('in-class').value, $('in-group').value, $('in-reg').value] : null;
+      LANG = LANG === 'bm' ? 'en' : 'bm';
+      try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { }
+      applyLang();
+      if (entryValues) { $('in-class').value = entryValues[0]; $('in-group').value = entryValues[1]; $('in-reg').value = entryValues[2]; }
+    });
+
+    /* ============================================================
+       6. ENTRY
+       ============================================================ */
+    function renderEntry() {
+      $('entry-kicker').textContent = T('SPM Form 4 · Network in Graph Theory', 'SPM Tingkatan 4 · Rangkaian dalam Teori Graf');
+      $('entry-title').innerHTML = T('Turn every graph into a <span class="script">challenge</span>',
+        'Jadikan setiap graf satu <span class="script">cabaran</span>');
+      $('entry-lede').textContent = T('Trace routes, build networks and solve cases on real graphs — with instant feedback on every move. Find the rule yourself before the textbook names it.',
+        'Jejak laluan, bina rangkaian dan selesaikan kes pada graf sebenar — dengan maklum balas segera bagi setiap langkah. Temui sendiri peraturannya sebelum buku teks menamakannya.');
+      $('chip-1').textContent = STUDY_ON ? T('4 worlds', '4 dunia') : T('6 worlds', '6 dunia');
+      $('chip-2').textContent = STUDY_ON ? T(coreTotal() + ' levels', coreTotal() + ' tahap') : T('5 levels each', '5 tahap setiap satu');
+      $('chip-3').textContent = T('English & BM', 'BM & English');
+      $('lbl-class').textContent = T('Class code', 'Kod kelas');
+      $('lbl-group').innerHTML = T('Group <span class="muted">(optional)</span>', 'Kumpulan <span class="muted">(pilihan)</span>');
+      $('entry-team').innerHTML = T('<b>Playing alone?</b> Leave Group empty. <b>Playing as a team?</b> Everyone in the team types the same group name, for example <b>Melur</b>. Your team’s average XP is ranked against the other teams in your class.',
+        '<b>Bermain seorang?</b> Biarkan Kumpulan kosong. <b>Bermain secara berpasukan?</b> Setiap ahli pasukan menaip nama kumpulan yang sama, contohnya <b>Melur</b>. Purata XP pasukan anda akan disusun dengan pasukan lain dalam kelas anda.');
+      // normal class activities: a student ID is welcome too; the study keeps its own sign-in wording
+      $('lbl-reg').textContent = T('Name, register number or student ID', 'Nama, nombor giliran atau ID pelajar');
+      $('in-reg').placeholder = 'Aina Sofea / 17 / 2027123456';
+      $('entry-privacy').textContent = T('Your teacher gives you the class code. ', 'Guru anda akan memberi kod kelas. ') +
+        T('Use the same name, number or ID every time.', 'Gunakan nama, nombor atau ID yang sama setiap kali.') +
+        T(' Your progress is saved on this device.', ' Kemajuan anda disimpan pada peranti ini.');
+      $('btn-enter').textContent = T('Enter the quest →', 'Mulakan pengembaraan →');
+      $('btn-entry-help').textContent = T('How to play', 'Cara bermain');
+      // study mode: one student, one device, one study code — no group, no teams
+      $('in-group').parentElement.classList.toggle('hidden', STUDY_ON);
+      $('entry-team').classList.toggle('hidden', STUDY_ON);
+      $('teacher-link').classList.toggle('hidden', STUDY_ON);
+      $('entry-guide').innerHTML = (STUDY_ON ? [
+        T('Take the pre-test (10 questions)', 'Jawab ujian pra (10 soalan)'), T('Play Worlds 1 to 4 on your own', 'Main Dunia 1 hingga 4 secara sendiri'),
+        T('Take the post-test when your lecturer says', 'Jawab ujian pasca apabila pensyarah memberitahu'), T('Answer the short survey — done!', 'Jawab tinjauan ringkas — selesai!')
+      ] : [
+        T('Take the short pre-test', 'Jawab ujian pra yang ringkas'), T('Play the 6 worlds', 'Main 6 dunia'),
+        T('Submit results on My progress', 'Hantar keputusan di Kemajuan saya'), T('Take the post-test — done!', 'Jawab ujian pasca — selesai!')
+      ]).map((text, i) => '<li><b>' + (i + 1) + '</b><span>' + text + '</span></li>').join('');
+      $('join-title').textContent = T('Ready, explorer?', 'Sedia, penjelajah?');
+      $('art-caption').textContent = T('Every connection is a new possibility.', 'Setiap sambungan membuka peluang baharu.');
+      $('entry-error').textContent = '';
+
+      $('in-class').value = st.classCode; $('in-group').value = st.group || ''; $('in-reg').value = st.reg;
+    }
+    $('btn-enter').addEventListener('click', () => {
+      const cc = $('in-class').value.trim().toUpperCase().replace(/\s+/g, '');
+      const gp = STUDY_ON ? '' : tidy($('in-group').value);
+      const raw = tidy($('in-reg').value);
+      const rg = /^\d{1,3}$/.test(raw) ? String(+raw) : raw;           // 017 → 17; a name stays a name
+      const okC = /^[A-Z0-9]+(-[A-Z0-9]+)*$/.test(cc);
+      const okG = gp === '' || (NAME_OK.test(gp) && gp.length <= 20);    // empty = playing alone
+      const okR = rg !== '0' && NAME_OK.test(rg);
+      [['in-class', okC], ['in-group', okG], ['in-reg', okR]].forEach(([id, ok]) => {
+        $(id).classList.toggle('bad', !ok); $(id).setAttribute('aria-invalid', String(!ok));
+      });
+      $('entry-error').textContent = !okC ? T('Enter your class code, for example 4S1.', 'Masukkan kod kelas, contohnya 4S1.')
+        : !okG ? T('A group name uses letters and numbers, for example 1 or Melur. Leave it empty to play alone.', 'Nama kumpulan menggunakan huruf dan nombor, contohnya 1 atau Melur. Biarkan kosong jika bermain seorang.')
+          : !okR ? T('Enter your name, register number or student ID.', 'Masukkan nama, nombor giliran atau ID pelajar anda.') : '';
+      if (!okC) return $('in-class').focus();
+      if (!okG) return $('in-group').focus();
+      if (!okR) return $('in-reg').focus();
+      const next = cc.split('-')[0] + '-' + rg;
+      // a new class or a new name is a new student; changing only the group keeps the progress
+      if (st.classCode && studentCode() !== next) {
+        if (!confirm(T('This device has progress for ' + studentCode() + '. Start fresh as ' + next + '?',
+          'Peranti ini ada kemajuan untuk ' + studentCode() + '. Mula baharu sebagai ' + next + '?'))) return;
+        st = blank(); mapMilestones = null; mapBossDone = null;
+      }
+      st.classCode = cc; st.group = gp; st.groupAsked = true; st.reg = rg; save();
+      enterQuest();
+    });
+    $('btn-entry-help').addEventListener('click', () => openGuide(false));
+
+    /* A new player goes: join → pre-test (skippable) → How to play → map.
+       The pre-test comes first so the guide can't give anything away.
+       ?test=pre / ?test=post links still open the test straight away. */
+    function enterQuest() {
+      if (window.LIVES) LIVES.syncClass(ENDPOINT);     // does this class play with lives?
+      if (GQT.fromUrl()) return;
+      const toMap = () => { renderMap(); show('map'); };
+      const afterPre = () => (st.guideSeen ? toMap() : openGuide(true));
+      if (GQT.needPre()) return GQT.start('pre', afterPre);
+      afterPre();
+    }
+    ['in-class', 'in-group', 'in-reg'].forEach(id => {
+      $(id).setAttribute('aria-describedby', 'entry-error');
+      $(id).addEventListener('input', e => { e.target.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); $('entry-error').textContent = ''; });
+      $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-enter').click(); });
+    });
+
+    /* ============================================================
+       6b. HOW TO PLAY — shown once after the pre-test, then from the top bar
+       ============================================================ */
+    let guideFirst = false, guideBack = 'map';
+    function openGuide(first) {
+      if (testFirst('guide')) return;          // study: a test that is due comes first
+      guideFirst = !!first;
+      guideBack = current === 'guide' ? guideBack : current;
+      st.guideSeen = true; save();
+      renderGuide(); show('guide');
+    }
+    /* The quest path: the whole journey on one trail, with "you are here". */
+    const GUIDE_ICON = { 1: '🧭', 2: '🔍', 3: '🏁', 4: '🌐', 5: '🚪', 6: '🎨' };
+    const BADGE_ICON = { first_connection: '🔗', sharp_detective: '🕵️', road_master: '🛣️', budget_engineer: '💰', euler_explorer: '🗺️', exam_planner: '📅', graph_legend: '👑', team_player: '🤝', test_ready: '🚀', test_done: '🏁', master_builder: '🏝️', logistics_pro: '🚚' };
+    function questStops() {
+      const tests = st.tests || [], cleared = Object.keys(st.done).filter(k => st.done[k]).length;
+      const postDone = tests.some(r => r.test === 'post'), need = GQT.POST_AFTER_LEVELS;
+      if (STUDY_ON) return studyStops(tests, postDone);
+      const stops = [
+        { icon: '🚩', done: !!st.classCode, h: T('Start', 'Mula'),
+          say: T('Type the class code from your teacher and your name, register number or student ID. Playing as a team? Add your group too.', 'Taip kod kelas daripada guru dan nama, nombor giliran atau ID pelajar anda. Bermain secara berpasukan? Isi juga kumpulan anda.') },
+        { icon: '📝', done: tests.some(r => r.test === 'pre') || cleared > 0, h: T('Pre-test', 'Ujian pra'),
+          say: T('Answer 10 quick questions on your own. It is not for your grade — it shows what you know before playing.', 'Jawab 10 soalan pantas secara sendiri. Ujian ini tidak dikira untuk gred. Ia menunjukkan apa yang anda tahu sebelum bermain.') },
+        { icon: '🎮', done: cleared >= need, h: T('Play the 6 worlds', 'Main 6 dunia'), worlds: true,
+          say: T('Four core worlds with 5 levels each, then two bonus worlds and the Boss Level. Clear at least ' + need + ' levels. Earn XP and badges as you go.', 'Empat dunia teras dengan 5 tahap setiap satu, kemudian dua dunia bonus dan Tahap Bos. Selesaikan sekurang-kurangnya ' + need + ' tahap. Kumpul XP dan lencana sepanjang perjalanan.') },
+        { icon: '📤', done: st.sent > 0, h: T('Submit at My progress', 'Hantar di Kemajuan saya'),
+          say: T('Open My progress at the top and press Submit results. Your work goes to your teacher. This doesn’t end the game — you can keep playing and submit again.', 'Buka Kemajuan saya di atas dan tekan Hantar keputusan. Kerja anda dihantar kepada guru. Ini tidak menamatkan permainan. Anda boleh terus bermain dan menghantar keputusan lagi.') },
+        { icon: '✏️', done: postDone, h: T('Post-test', 'Ujian pasca'),
+          say: T('Take it only when you have finished playing — one try. It waits at the top of the map. Answer 10 questions again, on your own.', 'Jawab ujian ini hanya apabila anda sudah selesai bermain. Anda hanya ada satu cubaan. Ujian ini menunggu di bahagian atas peta. Jawab 10 soalan sekali lagi secara sendiri.') },
+        { icon: '🏆', done: postDone, h: T('Finish!', 'Tamat!'),
+          say: T('See your score before and after. You can keep playing to earn more badges.', 'Lihat markah anda sebelum dan selepas. Anda boleh terus bermain untuk mengumpul lebih banyak lencana.') }
+      ];
+      const here = stops.findIndex(x => !x.done);
+      return { stops, here };
+    }
+    /* Study mode: the same trail, told the way the study session runs. */
+    function studyStops(tests, postDone) {
+      const at = STUDY.opensAtText();
+      const stops = [
+        { icon: '🚩', done: !!st.classCode, h: T('Start', 'Mula'),
+          say: T('Type the class code from your lecturer and your name, register number or student ID.', 'Taip kod kelas daripada pensyarah dan nama, nombor giliran atau ID pelajar anda.') },
+        { icon: '📝', done: tests.some(r => r.test === 'pre'), h: T('Pre-test', 'Ujian pra'),
+          say: T('Answer 10 quick questions on your own. It is not for your grade — it shows what you know before playing.', 'Jawab 10 soalan pantas secara sendiri. Ujian ini tidak dikira untuk gred. Ia menunjukkan apa yang anda tahu sebelum bermain.') },
+        { icon: '🎮', done: postDone || coreCleared() === coreTotal(), h: T('Play Worlds 1 to 4', 'Main Dunia 1 hingga 4'), worlds: true,
+          say: T('Play on your own: ' + coreTotal() + ' levels in four worlds. Mistakes cost nothing. Your results are sent to your lecturer as you play.', 'Main secara sendiri: ' + coreTotal() + ' tahap dalam empat dunia. Kesilapan tidak merugikan. Keputusan anda dihantar kepada pensyarah semasa anda bermain.') },
+        { icon: '✏️', done: postDone, h: T('Post-test', 'Ujian pasca'),
+          say: (at ? T('It opens at ' + at + ', or earlier when your lecturer gives you the code. ', 'Ia dibuka pada ' + at + ', atau lebih awal apabila pensyarah memberi kod. ') : T('It opens when your lecturer gives you the code. ', 'Ia dibuka apabila pensyarah memberi kod. ')) +
+            T('Answer 10 questions again, on your own — one try. Once it opens, you must take it before you can play on.', 'Jawab 10 soalan sekali lagi secara sendiri. Satu cubaan sahaja. Setelah dibuka, anda mesti menjawabnya sebelum boleh terus bermain.') },
+        { icon: '🏆', done: postDone && tests.some(r => r.test === 'survey'), h: T('Survey, then free play', 'Tinjauan, kemudian main bebas'),
+          say: T('Tell us what you thought. Then the bonus worlds and the Boss Level open — play as long as you like.', 'Beritahu kami pendapat anda. Kemudian dunia bonus dan Tahap Bos dibuka. Main selama mana yang anda mahu.') }
+      ];
+      return { stops, here: stops.findIndex(x => !x.done) };
+    }
+    function questPathHtml() {
+      const { stops, here } = questStops();
+      const worlds = '<div class="qp-worlds">' + WORLDS.map(w => {
+        const n = (WORLD[w.n] ? levelsOf(w.n) : []).filter((L, i) => st.done[lvKey(w.n, i)]).length;
+        return '<span class="qp-world' + (w.bonus ? ' bonus' : '') + '" style="--world-color:var(' + w.c + ')" title="' + tt(w.topic) + '"><i aria-hidden="true">' + GUIDE_ICON[w.n] + '</i>' +
+          '<b>' + w.n + '</b> ' + tt(w.name) + (st.classCode ? ' <small>' + n + '/' + (WORLD[w.n] ? levelsOf(w.n).length : 5) + '</small>' : '') + '</span>';
+      }).join('') + '<span class="qp-world boss"><i aria-hidden="true">👾</i>' + T('Boss Level', 'Tahap Bos') + '</span></div>';
+      return '<ol class="quest-path" id="quest-path">' + stops.map((x, i) =>
+        '<li class="qp-stop' + (x.done ? ' done' : '') + (st.classCode && i === here ? ' here' : '') + '" data-i="' + i + '">' +
+        '<span class="qp-dot" aria-hidden="true">' + (x.done ? '✓' : x.icon) + '</span>' +
+        '<div class="qp-body"><div class="qp-step">' + T('Step ', 'Langkah ') + (i + 1) + (st.classCode && i === here ? ' · <b>' + T('You are here', 'Anda di sini') + '</b>' : '') + '</div>' +
+        '<h3>' + x.icon + ' ' + x.h + '</h3><p>' + x.say + '</p>' + (x.worlds ? worlds : '') + '</div></li>').join('') + '</ol>';
+    }
+    let tourTimer = null;
+    function stopTour() {
+      clearTimeout(tourTimer); tourTimer = null;
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      document.querySelectorAll('.qp-stop.lit').forEach(el => el.classList.remove('lit'));
+      const b = $('guide-tour'); if (b) b.textContent = '▶ ' + T('Play the tour', 'Main lawatan');
+    }
+    function playTour() {
+      if (tourTimer) return stopTour();
+      const { stops } = questStops(), els = document.querySelectorAll('.qp-stop');
+      $('guide-tour').textContent = '■ ' + T('Stop the tour', 'Henti lawatan');
+      const step = i => {
+        els.forEach(el => el.classList.remove('lit'));
+        if (i >= els.length) return stopTour();
+        const el = els[i]; el.classList.add('lit');
+        el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        let wait = 3200;
+        SFX.play('step', i);
+        if (st.guideSpeak && SFX.on) {
+          if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(stops[i].h + '. ' + stops[i].say);
+            u.lang = LANG === 'bm' ? 'ms-MY' : 'en-GB'; u.rate = 0.95;
+            wait = 1000 + stops[i].say.length * 65;
+            speechSynthesis.speak(u);
+          }
+        }
+        tourTimer = setTimeout(() => step(i + 1), wait);
+      };
+      tourTimer = setTimeout(() => step(0), 10);
+    }
+    const speakLabel = () => '🗣️ ' + (st.guideSpeak ? T('Read aloud: on', 'Baca kuat: hidup') : T('Read aloud: off', 'Baca kuat: mati'));
+    function badgeGalleryHtml() {
+      return '<div class="badge-gallery">' + BADGES.map(b => {
+        const got = st.badges.includes(b.k);
+        return '<div class="bg-item' + (got ? ' got' : '') + '"><span class="bg-icon" aria-hidden="true">' + BADGE_ICON[b.k] + '</span>' +
+          '<div><b>' + tt(b.name) + '</b><small>' + tt(b.how) + '</small>' + (got ? '<em>' + T('Earned!', 'Diperoleh!') + '</em>' : '') + '</div></div>';
+      }).join('') + '</div>';
+    }
+
+    function renderGuide() {
+      stopTour();
+      const card = (n, h, body) => '<div class="guide-card"><div class="qn">' + n + '</div><div><h3>' + h + '</h3>' + body + '</div></div>';
+      const li = items => '<ul>' + items.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+      $('screen-guide').innerHTML =
+        '<div class="kicker">' + T('Player guide', 'Panduan pemain') + '</div>' +
+        '<h1>' + T('How to <span class="script">play</span>', 'Cara <span class="script">bermain</span>') + '</h1>' +
+        '<p class="guide-lede">' + T('Graph Quest turns the SPM Form 4 chapter <i>Network in Graph Theory</i> into six worlds of puzzles. Here is everything you need.',
+          'Graph Quest menjadikan bab SPM Tingkatan 4 <i>Rangkaian dalam Teori Graf</i> kepada enam dunia teka-teki. Ini semua yang anda perlu tahu.') + '</p>' +
+        '<h2 class="guide-h2">' + T('Your quest, step by step', 'Pengembaraan anda, langkah demi langkah') + '</h2>' +
+        '<div class="row guide-tools"><button class="btn sm" id="guide-tour">▶ ' + T('Play the tour', 'Main lawatan') + '</button>' +
+        '<button class="btn sm ghost" id="guide-speak" aria-pressed="' + !!st.guideSpeak + '">' + speakLabel() + '</button></div>' +
+        questPathHtml() +
+        '<h2 class="guide-h2">' + T('Badges to collect', 'Lencana untuk dikumpul') + ' <small>' + st.badges.length + ' / ' + BADGES.length + '</small></h2>' +
+        '<p class="muted">' + T('A badge pops up the moment you earn it. All of them stay on My progress.', 'Lencana muncul sebaik sahaja anda memperolehnya. Semuanya kekal di Kemajuan saya.') + '</p>' +
+        badgeGalleryHtml() +
+        '<h2 class="guide-h2">' + T('The details', 'Butiran') + '</h2>' +
+        '<div class="guide-grid">' +
+        card(1, T('The map', 'Peta'), li([
+          T('Four <b>core worlds</b>, 5 levels each. Play them in any order.', 'Empat <b>dunia teras</b>, 5 tahap setiap satu. Main mengikut apa-apa susunan.'),
+          T('<b>Your next mission</b> at the top always points to a good next level.', '<b>Misi seterusnya</b> di bahagian atas sentiasa menunjukkan tahap yang sesuai.'),
+          T('Two <b>bonus worlds</b> open after 10 core levels; the <b>Boss Level</b> after all 20.', 'Dua <b>dunia bonus</b> dibuka selepas 10 tahap teras; <b>Tahap Bos</b> selepas kesemua 20.')
+        ])) +
+        card(2, T('Playing a level', 'Bermain satu tahap'), li([
+          T('Read the mission, then <b>tap the places and lines</b> on the map.', 'Baca misi, kemudian <b>ketik tempat dan garisan</b> pada peta.'),
+          T('Every wrong move is explained. <b>Mistakes cost nothing</b> — try again, your best score counts.', 'Setiap langkah salah diterangkan. <b>Kesilapan tidak merugikan</b> — cuba lagi, markah terbaik anda yang dikira.'),
+          T('Stuck? <b>Hint</b> gives a nudge (you lose the no-hint bonus). <b>Learn</b> shows the working (−10 XP).', 'Tersekat? <b>Petunjuk</b> memberi bantuan (bonus tanpa petunjuk hilang). <b>Belajar</b> menunjukkan jalan kerja (−10 XP).'),
+          T('After solving, a short <b>quick check</b> asks about the idea behind it.', 'Selepas selesai, <b>semakan pantas</b> bertanya tentang idea di sebaliknya.')
+        ])) +
+        card(3, T('XP, ranks and badges', 'XP, pangkat dan lencana'), li([
+          T('Up to <b>100 XP</b> a level: 60 for solving, 20 for the quick check, 10 for no hints, 10 for speed.', 'Sehingga <b>100 XP</b> setiap tahap: 60 kerana selesai, 20 untuk semakan pantas, 10 tanpa petunjuk, 10 untuk kelajuan.'),
+          T('A new <b>rank</b> every 500 XP, from Novice to Graph Legend.', '<b>Pangkat</b> baharu setiap 500 XP, dari Pemula hingga Lagenda Graf.'),
+          T('Earn <b>' + BADGES.length + ' badges</b>. See them on My progress.', 'Kumpul <b>' + BADGES.length + ' lencana</b>. Lihat di Kemajuan saya.')
+        ])) +
+        card(4, T('Discover the rule', 'Temui peraturan'), li([
+          T('Finish a world’s 5 levels and <b>Discover</b> opens.', 'Tamatkan 5 tahap sesuatu dunia dan <b>Temui</b> dibuka.'),
+          T('Pick the rule you noticed while playing — only then do you see its textbook name (+20 XP).', 'Pilih peraturan yang anda perasan semasa bermain — barulah anda lihat nama dalam buku teks (+20 XP).')
+        ])) +
+        card(5, T('The two tests', 'Dua ujian'), li([
+          T('<b>Pre-test</b>: 10 questions before your first level. It isn’t marked for your grade.', '<b>Ujian pra</b>: 10 soalan sebelum tahap pertama. Tidak dikira untuk gred anda.'),
+          T('<b>Post-test</b>: opens after you clear 5 levels and press Submit results. Take it only when you have <b>finished playing</b> — it waits at the top of the map.', '<b>Ujian pasca</b>: dibuka selepas anda selesaikan 5 tahap dan tekan Hantar keputusan. Jawab hanya apabila anda sudah <b>selesai bermain</b> — ia menunggu di bahagian atas peta.'),
+          T('Answer on your own — one try, no hints. At the end you see <i>before → after</i>.', 'Jawab sendiri — satu cubaan, tiada petunjuk. Di akhir anda lihat <i>sebelum → selepas</i>.')
+        ])) +
+        card(6, T('Send results, climb the board', 'Hantar keputusan, naik papan'), li([
+          T('Progress is saved <b>on this device</b> — use the same phone or laptop each time.', 'Kemajuan disimpan <b>pada peranti ini</b> — guna telefon atau komputer riba yang sama setiap kali.'),
+          T('On <b>My progress</b>, press <b>Submit results</b> to send your work to your teacher. Submit as often as you like — it never ends your game.', 'Di <b>Kemajuan saya</b>, tekan <b>Hantar keputusan</b> untuk menghantar kerja anda kepada guru. Hantar seberapa kerap yang anda mahu — ia tidak menamatkan permainan.'),
+          T('The <b>class board</b> shows this week’s teams and players. Your team wins together — help each other.', '<b>Papan kelas</b> menunjukkan pasukan dan pemain minggu ini. Pasukan anda menang bersama — saling membantu.')
+        ])) +
+        '</div>' +
+        '<p class="muted" style="margin-top:18px;">' + T('Tip: the BM / EN button at the top switches language at any time.', 'Tip: butang BM / EN di atas menukar bahasa pada bila-bila masa.') + '</p>' +
+        '<div class="row" style="margin-top:14px;"><button class="btn" id="guide-go">' +
+        (!st.classCode ? T('← Back', '← Kembali') : guideFirst ? T('Start playing →', 'Mula bermain →') : T('Back', 'Kembali')) + '</button></div>';
+      $('guide-tour').addEventListener('click', playTour);
+      $('guide-speak').addEventListener('click', () => {
+        st.guideSpeak = !st.guideSpeak; save();
+        if (!st.guideSpeak && window.speechSynthesis) speechSynthesis.cancel();
+        const b = $('guide-speak'); b.setAttribute('aria-pressed', String(st.guideSpeak));
+        b.textContent = speakLabel();
+      });
+      $('guide-go').addEventListener('click', () => {
+        stopTour();
+        if (!st.classCode) { renderEntry(); return show('entry'); }
+        if (guideFirst || !['map', 'progress'].includes(guideBack)) { renderMap(); return show('map'); }
+        if (guideBack === 'progress') { renderProgress(); return show('progress'); }
+        renderMap(); show('map');
+      });
+    }
+
+    /* ============================================================
+       7. WORLD MAP
+       ============================================================ */
+    let mapMilestones = null, mapBossDone = null;
+    function renderMap() {
+      const xp = totalXP(), r = rankOf(xp);
+      $('map-kicker').textContent = T('Graph Quest · ', 'Graph Quest · ') + studentCode();
+      $('map-title').innerHTML = T('Pick a <span class="script">world</span>', 'Pilih satu <span class="script">dunia</span>');
+      $('player').innerHTML =
+        '<div class="kpi"><b>' + xp + ' XP</b><span>' + T('total', 'jumlah') + '</span></div>' +
+        '<div class="kpi"><b>' + tt(RANKS[r]) + '</b><span>' +
+        (r < RANKS.length - 1 ? T((500 - xp % 500) + ' XP to next rank', (500 - xp % 500) + ' XP ke pangkat seterusnya') : T('top rank', 'pangkat tertinggi')) + '</span></div>' +
+        '<div class="kpi"><b>' + st.badges.length + ' / ' + BADGES.length + '</b><span>' + T('badges', 'lencana') + '</span></div>';
+
+      $('test-banner').innerHTML = GQT.banner() || submitBanner();
+      $('worlds-title').textContent = T('Your adventure map', 'Peta pengembaraan anda');
+      $('map-guide').textContent = STUDY_ON ? T('Follow the trail through Worlds 1 to 4, or choose any of them. Play on your own.', 'Ikuti jejak melalui Dunia 1 hingga 4, atau pilih mana-mana dunia itu. Main secara sendiri.')
+        : T('Follow the trail, or choose any core world. Each location holds five challenges.', 'Ikuti jejak, atau pilih mana-mana dunia teras. Setiap lokasi mempunyai lima cabaran.');
+      $('worlds-caption').textContent = T('Explore · Solve · Discover', 'Teroka · Selesaikan · Temui');
+      const coreWorlds = WORLDS.filter(w => WORLD[w.n] && !w.bonus);
+      const last = [...st.attempts].reverse().find(a => coreWorlds.some(w => w.n === a.world));
+      const unfinished = w => levelsOf(w.n).some((_, i) => !st.done[lvKey(w.n, i)]);
+      const nextWorld = coreWorlds.find(w => last && w.n === last.world && unfinished(w)) || coreWorlds.find(unfinished);
+      const nextLevel = nextWorld ? levelsOf(nextWorld.n).findIndex((_, i) => !st.done[lvKey(nextWorld.n, i)]) : -1;
+      $('next-mission').innerHTML = '<div><div class="kicker">' + T('YOUR NEXT MISSION', 'MISI SETERUSNYA') + '</div><h2>' +
+        (nextWorld ? tt(nextWorld.name) : T('Core worlds complete!', 'Dunia teras selesai!')) + '</h2><p>' +
+        (nextWorld ? T('Level ', 'Tahap ') + (nextLevel + 1) + ' · ' + tt(levelsOf(nextWorld.n)[nextLevel].title) : T('Explore the bonus worlds below or replay to improve your score.', 'Teroka dunia bonus di bawah atau main semula untuk menambah markah.')) +
+        '</p></div>' + (nextWorld ? '<button class="btn" id="btn-next-mission">' + T(st.attempts.length ? 'Continue quest →' : 'Start playing →', st.attempts.length ? 'Teruskan →' : 'Mula bermain →') + '</button>' : '') +
+        '<div class="quest-progress"><span>' + T('Core levels cleared', 'Tahap teras selesai') + ' <b>' + coreCleared() + '/' + coreTotal() + '</b></span><progress max="' + coreTotal() + '" value="' + coreCleared() + '" aria-label="' + T('Core levels cleared', 'Tahap teras selesai') + '"></progress></div>';
+      renderDailyCard();
+      const extrasOn = !window.STUDY || STUDY.extras();   // study setting: the extras are hidden until free play (or on / off)
+      $('isles-slot').innerHTML = window.ISLES && extrasOn ? ISLES.card() : '';
+      if ($('btn-isles')) $('btn-isles').addEventListener('click', ISLES.open);
+      $('depot-slot').innerHTML = window.DEPOT && extrasOn ? DEPOT.card() : '';
+      if ($('btn-depot')) $('btn-depot').addEventListener('click', DEPOT.open);
+      if (nextWorld) $('btn-next-mission').addEventListener('click', () => {
+        if (!GQT.gate(() => WORLD[nextWorld.n].start(nextLevel))) WORLD[nextWorld.n].start(nextLevel);
+      });
+      const milestones = WORLDS.filter(w => WORLD[w.n] && levelsOf(w.n).every((_, i) => st.done[lvKey(w.n, i)])).map(w => 'world-' + w.n);
+      if (bonusOpen()) milestones.push('bonus');
+      if (window.BOSS && BOSS.unlocked()) milestones.push('boss');
+      const gained = mapMilestones && milestones.filter(m => !mapMilestones.includes(m));
+      $('map-reward').innerHTML = gained && gained.length ? '<div class="map-celebration"><span aria-hidden="true">✦</span> ' +
+        (gained.includes('boss') ? T('Boss destination unlocked! Your final challenge awaits.', 'Destinasi Bos dibuka! Cabaran terakhir menanti anda.') : gained.includes('bonus') ? T('New paths unlocked! Explore both bonus worlds.', 'Laluan baharu dibuka! Teroka kedua-dua dunia bonus.') : T('World cleared! Your adventure flag is up.', 'Dunia selesai! Bendera pengembaraan anda dikibarkan.')) + '</div>' : '';
+      mapMilestones = milestones;
+      // Each world is a zone on the trail (trail.js draws it). The level buttons, pills and Discover
+      // buttons are the same ones as before, so everything is reached in the same way.
+      const clearedWorld = n => WORLD[n] && levelsOf(n).every((_, i) => st.done[lvKey(n, i)]);
+      const zoneOf = (w, o) => TRAIL.zone(Object.assign({ n: w.n, color: 'var(' + w.c + ')', name: tt(w.name), topic: tt(w.topic), rev: !w.bonus && w.n % 2 === 0,
+        link: w.bonus || w.n === 1 ? '' : clearedWorld(w.n - 1) ? 'done' : 'todo' }, o));
+      const worldCards = WORLDS.map(w => {
+        if (!WORLD[w.n]) {
+          return zoneOf(w, { locked: true, pill: '<span class="corner pill lock">' + T('Coming soon', 'Akan datang') + '</span>' });
+        }
+        if (w.bonus && !bonusOpen()) {
+          return zoneOf(w, { locked: true, pill: '<span class="corner pill lock">' + (STUDY_ON ? T('After the post-test', 'Selepas ujian pasca')
+              : T('Clear ' + BONUS_AFTER + ' core levels · ', 'Selesaikan ' + BONUS_AFTER + ' tahap teras · ') + coreCleared() + ' / ' + BONUS_AFTER) + '</span>' });
+        }
+        const LV = levelsOf(w.n), k = i => lvKey(w.n, i);
+        const doneN = LV.filter((_, i) => st.done[k(i)]).length;
+        const next = LV.findIndex((_, i) => !st.done[k(i)]);
+        const steps = LV.map((_, i) => {
+          const cls = st.done[k(i)] ? 'done' : (i === next ? 'now' : '');
+          const dis = unlocked(w.n, i) ? '' : ' disabled';
+          const here = nextWorld && nextWorld.n === w.n && i === nextLevel ? ' data-here="' + T('You are here', 'Anda di sini') + '"' : '';
+          return '<button class="step ' + cls + '" data-world="' + w.n + '" data-level="' + i + '"' + dis + here + ' aria-label="' + T('Level ', 'Tahap ') + (i + 1) + ((st.stars || {})[k(i)] ? T(', ' + st.stars[k(i)] + ' of 3 stars', ', ' + st.stars[k(i)] + ' daripada 3 bintang') : '') + '">' +
+            '<b>' + (st.done[k(i)] ? '✓' : i + 1) + '</b>' + ((st.stars || {})[k(i)] ? FUN.mini(st.stars[k(i)]) : st.best[k(i)] ? st.best[k(i)] : '·') + '</button>';
+        }).join('');
+        const pill = doneN === LV.length ? '<span class="corner pill done">' + T('Cleared', 'Selesai') + '</span>'
+          : '<span class="corner pill part">' + doneN + ' / ' + LV.length + '</span>';
+        const disc = doneN === LV.length
+          ? '<button class="btn sm' + (st.discovered[w.n] ? ' ghost' : ' pulse') + '" data-discover="' + w.n + '" style="margin-top:12px;">' +
+          (st.discovered[w.n] ? T('Discover ✓', 'Temui ✓') : T('Discover the rule', 'Temui peraturannya')) + '</button>' : '';
+        return zoneOf(w, { pill, steps, extra: disc, cleared: doneN === LV.length, recommended: !!(nextWorld && nextWorld.n === w.n), done: doneN, total: LV.length,
+          fresh: !!(gained && gained.includes('world-' + w.n)) });
+      });
+      const bossDone = window.BOSS ? BOSS.levels.filter((_, j) => st.done['7-' + (j + 1)]).length : 0;
+      const bossAll = !!window.BOSS && bossDone === BOSS.levels.length, bossFresh = bossAll && mapBossDone === false;   // the stamp lands once (kept in memory only)
+      mapBossDone = bossAll;
+      $('worlds').innerHTML = '<div class="tz-trail">' + worldCards.slice(0, 4).join('') + '</div>' +
+        '<section class="bonus-trail" aria-labelledby="bonus-heading"><h3 id="bonus-heading">' + T('The bonus trails', 'Jejak bonus') + '</h3><p>' + (STUDY_ON ? T('Two extra adventures · free play after the post-test', 'Dua pengembaraan tambahan · main bebas selepas ujian pasca') : T('Two extra adventures · unlock after 10 core levels', 'Dua pengembaraan tambahan · dibuka selepas 10 tahap teras')) + '</p><div class="tz-trail tz-side">' + worldCards.slice(4).join('') + '</div></section>' +
+        (window.BOSS ? '<section class="boss-destination" aria-label="' + T('Final destination', 'Destinasi terakhir') + '"><div class="kicker">' + T('FINAL DESTINATION', 'DESTINASI TERAKHIR') + '</div><div class="tz-trail tz-side">' +
+          TRAIL.zone({ n: 7, color: 'var(--yellow)', inner: BOSS.card(), locked: !BOSS.unlocked(), cleared: bossDone === BOSS.levels.length, done: bossDone, total: BOSS.levels.length,
+            fresh: bossFresh }) + '</div></section>' : '') + GQT.card();
+
+      $('btn-progress').textContent = T('My progress', 'Kemajuan saya');
+      $('btn-switch').textContent = T('Not ' + studentCode() + '? Change', 'Bukan ' + studentCode() + '? Tukar');
+    }
+    $('test-banner').addEventListener('click', e => {
+      const b = e.target.closest('[data-test]');
+      if (b) GQT.start(b.dataset.test);
+      if (e.target.closest('[data-submit]')) submitNow();
+    });
+
+    /* ---------- reminders to submit results ----------
+       Students only send their work from My progress, so remind them at the
+       moments that matter: the level that unlocks the post-test, the end of a
+       world, and all 20 core levels. The map keeps a banner while anything
+       from 5 cleared levels on is unsent. */
+    const unsentCount = () => st.attempts.length - st.sent + unsentTests().length;
+    const clearedCount = () => Object.keys(st.done).filter(k => st.done[k]).length;
+    function submitWhy() {
+      const post = (st.tests || []).some(r => r.test === 'post');
+      if (!post && !st.sent) return T('Send your results to your teacher. It doesn’t end your game — keep playing and submit again any time.', 'Hantar keputusan anda kepada guru. Ia tidak menamatkan permainan — teruskan bermain dan hantar lagi bila-bila masa.');
+      if (coreCleared() === coreTotal()) return T('You cleared all ' + coreTotal() + ' core levels! Send your results so your teacher sees them.', 'Anda selesaikan kesemua ' + coreTotal() + ' tahap teras! Hantar keputusan supaya guru anda melihatnya.');
+      return T('You have new results. Send them so your teacher sees your latest work.', 'Anda ada keputusan baharu. Hantar supaya guru anda melihat kerja terkini anda.');
+    }
+    function submitBanner() {
+      const n = unsentCount();
+      if (!n || clearedCount() < GQT.POST_AFTER_LEVELS) return '';
+      return '<div class="test-banner submit"><div><div class="kicker">' + T('DON’T FORGET', 'JANGAN LUPA') + '</div><h2>📤 ' +
+        T('Submit your results', 'Hantar keputusan anda') + '</h2><p>' + submitWhy() + ' <b>' +
+        T(n + (n === 1 ? ' result' : ' results') + ' waiting.', n + ' keputusan menunggu.') + '</b></p></div>' +
+        '<button class="btn pulse" data-submit>' + T('Submit now →', 'Hantar sekarang →') + '</button></div>';
+    }
+    function submitNote(w, i) {
+      if (!unsentCount()) return '';
+      const c = clearedCount(), last = i === levelsOf(w).length - 1;
+      if (!(c === GQT.POST_AFTER_LEVELS || last || coreCleared() === coreTotal())) return '';
+      return '<div class="submit-note"><p>📤 ' + submitWhy() + '</p><button class="btn sm" data-go="submit">' + T('Submit now', 'Hantar sekarang') + '</button></div>';
+    }
+    function submitNow() { renderProgress(); show('progress'); sendResults(); }
+    $('worlds').addEventListener('click', e => {
+      const b = e.target.closest('[data-level]');
+      if (b && !b.disabled) {
+        const w = +b.dataset.world, i = +b.dataset.level;
+        if (GQT.gate(() => WORLD[w].start(i))) return;   // the pre-test comes first, once
+        return WORLD[w].start(i);
+      }
+      const bb = e.target.closest('[data-boss]');
+      if (bb && !bb.disabled) return BOSS.start(+bb.dataset.boss);
+      const tb = e.target.closest('[data-test]');
+      if (tb) return GQT.start(tb.dataset.test);
+      if (e.target.closest('[data-study-code]')) return studyCode();
+      const d = e.target.closest('[data-discover]');
+      if (d) openDiscover(+d.dataset.discover);
+    });
+    /* Study mode: the lecturer reads out a 4-digit code (teacher.html) to open the post-test. */
+    function studyCode() {
+      const box = $('study-code'), msg = $('study-code-msg');
+      if (!box) return;
+      if (STUDY.tryCode(box.value)) { SFX.play('right'); renderMap(); show('map'); return; }   // the post-test is now due: show() leads to it
+      SFX.play('wrong');
+      msg.textContent = T('That code is not right. Ask your lecturer.', 'Kod itu tidak betul. Tanya pensyarah anda.');
+      box.value = ''; box.focus();
+    }
+    $('worlds').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'study-code') studyCode(); });
+    /* Study mode: the map notices when the post-test time comes. */
+    if (STUDY_ON) {
+      let wasOpen = GQT.postOpen();
+      setInterval(() => {
+        const now = GQT.postOpen();
+        if (now && !wasOpen && !IN_LEVEL.includes(current) && current !== 'test' && current !== 'progress' && current !== 'entry') show('map');   // time reached: on to the post-test
+        else if (now !== wasOpen && current === 'map' && !(document.activeElement && document.activeElement.id === 'study-code')) renderMap();
+        wasOpen = now;
+      }, 15000);
+    }
+    $('btn-progress').addEventListener('click', () => { renderProgress(); show('progress'); });
+    $('btn-switch').addEventListener('click', () => { renderEntry(); show('entry'); });
+
+    /* ============================================================
+       8. LEVEL — state
+       ============================================================ */
+    let run = null, clockTimer = null;
+
+    function shuffled(arr, R) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    /* The Daily Challenge: one new map a day, the same for the whole class. Kept on this device only. */
+    const DAILY = {
+      title: ['Daily Challenge', 'Cabaran Harian'], target: 90, random: true,
+      story: ['Today’s map is new for everyone in your class. Find the shortest route to the PPS. Come back tomorrow for another one — keep your streak alive!',
+        'Peta hari ini baharu untuk semua rakan sekelas anda. Cari laluan terpendek ke PPS. Kembali esok untuk peta baharu — kekalkan rentetan anda!']
+    };
+    function startDaily() {
+      if (GQT.gate(() => startLevel(0, true))) return;
+      startLevel(0, true);
+    }
+
+    function startLevel(i, daily) {
+      const L = daily ? DAILY : LEVELS[i];
+      let g;
+      if (daily) {
+        const seed = FUN.seed(st.classCode), R = E.rng(seed);
+        const names = ['Temerloh'].concat(shuffled(TOWN_POOL, R).slice(0, 5), ['PPS ' + DEST_POOL[Math.floor(R() * DEST_POOL.length)]]);
+        g = E.generate(seed, { n: 7, names });
+      } else if (L.random) {
+        const seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0, R = E.rng(seed);
+        const names = ['Temerloh'].concat(shuffled(TOWN_POOL, R).slice(0, 5), ['PPS ' + DEST_POOL[Math.floor(R() * DEST_POOL.length)]]);
+        g = E.generate(seed, { n: 7, names });
+      } else {
+        g = JSON.parse(JSON.stringify(L.g));
+      }
+      run = {
+        i, L, g, daily: !!daily, s: 'S', t: 'T', key: L.key || 'w', closed: new Set(), closeFired: false,
+        route: { nodes: ['S'], edges: [] }, t0: Date.now(), hints: 0, learn: 0,
+        locked: false, overlay: null, hintNode: null, phase: 'play', lastCheck: null
+      };
+      $('aid').innerHTML = ''; $('panel').innerHTML = '';
+      show('level'); renderLevelAll();     // show first: the map measures its width
+      clearInterval(clockTimer);
+      clockTimer = setInterval(tickClock, 1000);
+    }
+
+    const node = id => run.g.nodes.find(v => v.id === id);
+    const endOf = () => run.route.nodes[run.route.nodes.length - 1];
+    const secs = () => Math.round((Date.now() - run.t0) / 1000);
+    const unit = () => run.key === 'm' ? 'min' : 'km';
+    function tickClock() {
+      if (current !== 'level' || !run) return;
+      if (run.phase === 'play' && !run.driving) $('lvl-clock').textContent = '⏱ ' + secs() + ' / ' + run.L.target + ' s';
+    }
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (current === 'level' && run && ($('svg').parentElement.clientWidth < 560) !== portrait) drawGraph();
+      }, 150);
+    });
+
+    /* ============================================================
+       9. LEVEL — drawing
+       ============================================================ */
+    function renderLevelAll() {
+      const i = run.i, L = run.L;
+      $('btn-map').textContent = T('← Map', '← Peta');
+      $('lvl-where').textContent = run.daily ? T('Daily Challenge · ', 'Cabaran Harian · ') + new Date().toLocaleDateString(T('en-GB', 'ms-MY'), { day: 'numeric', month: 'short' })
+        : T('World 3 · Level ', 'Dunia 3 · Tahap ') + (i + 1) + T(' of ', ' daripada ') + LEVELS.length;
+      $('lvl-steps').classList.toggle('hidden', run.daily);
+      $('lvl-steps').innerHTML = LEVELS.map((_, k) => {
+        const cls = k === i ? 'now' : (st.done[lvKey(3, k)] ? 'done' : '');
+        return '<div class="step ' + cls + '" style="cursor:default"><b>' + (st.done[lvKey(3, k)] && k !== i ? '✓' : k + 1) + '</b></div>';
+      }).join('');
+      $('lvl-title').innerHTML = run.daily ? '🔥 <span class="script">' + tt(L.title) + '</span>' : T('Level ', 'Tahap ') + (i + 1) + ' · <span class="script">' + tt(L.title) + '</span>';
+      $('lvl-story').innerHTML = tt(L.story);
+      $('lvl-terms').innerHTML = L.terms
+        ? '<span class="term">' + T('weight', 'pemberat') + ' <i>· ' + T('pemberat', 'weight') + '</i></span>' +
+        '<span class="term">' + T('vertex', 'bucu') + ' <i>· ' + T('bucu', 'vertex') + '</i></span>' +
+        '<span class="term">' + T('edge', 'tepi') + ' <i>· ' + T('tepi', 'edge') + '</i></span>'
+        : '';
+      $('btn-undo').textContent = T('Undo', 'Buat asal');
+      $('btn-reset').textContent = T('Start again', 'Mula semula');
+      $('btn-hint').textContent = T('Hint', 'Petunjuk');
+      $('btn-learn').textContent = T('Learn', 'Belajar');
+      $('btn-send').textContent = T('Send the lorry', 'Hantar lori');
+      $('svg').setAttribute('aria-label', T('Map of towns and roads', 'Peta pekan dan jalan'));
+      renderBanner(); drawGraph(); renderReadout(); renderAid(); renderPanel(); tickClock();
+    }
+
+    function labelFor(e) {
+      if (run.key === 'm') return { w: 92, html: '<tspan class="dim">' + e.w + ' km · </tspan>' + e.m + ' min' };
+      return { w: 50, html: e.w + ' km' };
+    }
+
+    /* On a phone the map turns on its side (start at the top, PPS at the bottom)
+       so towns and roads stay big enough to tap. */
+    let portrait = false;
+    const P = v => portrait ? { id: v.id, name: v.name, x: v.y, y: v.x } : v;
+
+    function drawGraph() {
+      const g = run.g, r = run.route, on = new Set(r.edges), visited = new Set(r.nodes), end = endOf();
+      const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.node : null;
+      portrait = $('svg').parentElement.clientWidth < 560;
+      // names go where no road, town or distance is in the way (labels.js); on a phone the view is cut to the map
+      const lay = GQLabels.layout({
+        portrait,
+        nodes: g.nodes.map(P).map(v => ({ id: v.id, x: v.x, y: v.y, text: v.name })),
+        segs: g.edges.map(e => { const A = P(node(e.a)), B = P(node(e.b)); return [A.x, A.y, B.x, B.y]; }),
+        boxes: g.edges.map(e => { const A = P(node(e.a)), B = P(node(e.b)), w = Math.max(70, labelFor(e).w); return { x: (A.x + B.x) / 2 - w / 2, y: (A.y + B.y) / 2 - 13, w, h: 26 }; }),
+        soft: g.nodes.map(P).map(v => ({ x: v.x - 15, y: v.y - 50, w: 30, h: 28, cost: 25 }))      // where the lorry stands
+      });
+      $('svg').setAttribute('viewBox', lay.vb);
+      $('svg').classList.toggle('gq-phone', portrait);
+      let roads = '', over = '', labels = '', towns = '';
+
+      g.edges.forEach((e, i) => {
+        const A = P(node(e.a)), B = P(node(e.b)), closed = run.closed.has(i);
+        const xy = 'x1="' + A.x + '" y1="' + A.y + '" x2="' + B.x + '" y2="' + B.y + '"';
+        roads += '<g class="edge' + (closed ? ' closed' : '') + '" data-edge="' + i + '" id="e' + i + '">' +
+          '<line class="hit" ' + xy + '/><line class="road" ' + xy + '/>' +
+          (on.has(i) ? '<line class="route-o" ' + xy + '/><line class="route" ' + xy + '/>' : '') + '</g>';
+        const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, lb = labelFor(e);
+        const w = closed ? 70 : lb.w;
+        labels += '<g class="lbl' + (on.has(i) ? ' on' : '') + (closed ? ' closed' : '') + '" data-edge="' + i + '" id="l' + i + '">' +
+          '<rect x="' + (mx - w / 2) + '" y="' + (my - 13) + '" width="' + w + '" height="26" rx="9"/>' +
+          '<text x="' + mx + '" y="' + (my + 4.5) + '" text-anchor="middle">' + (closed ? T('✗ closed', '✗ ditutup') : lb.html) + '</text></g>';
+      });
+
+      if (run.overlay) run.overlay.edges.forEach(i => {
+        const A = P(node(g.edges[i].a)), B = P(node(g.edges[i].b));
+        over += '<line class="overlay" x1="' + A.x + '" y1="' + A.y + '" x2="' + B.x + '" y2="' + B.y + '"/>';
+      });
+
+      g.nodes.map(P).forEach(v => {
+        const cls = v.id === run.s ? 'start' : v.id === run.t ? 'end' : visited.has(v.id) ? 'visited' : '';
+        const tag = v.id === run.s ? T('START', 'MULA') : v.id === run.t ? 'PPS' : '';
+        towns += '<g class="town ' + cls + '" data-node="' + v.id + '" id="n' + v.id + '" tabindex="0" role="button" aria-label="' + v.name + '">' +
+          (run.hintNode === v.id ? '<circle class="star" cx="' + v.x + '" cy="' + v.y + '" r="30"/>' : '') +
+          (v.id === end && run.phase === 'play' ? '<circle class="ring" cx="' + v.x + '" cy="' + v.y + '" r="20"/>' : '') +
+          '<circle class="hitn" cx="' + v.x + '" cy="' + v.y + '" r="34" fill="transparent"/>' +
+          '<circle class="shadow" cx="' + v.x + '" cy="' + (v.y + 3) + '" r="19"/>' +
+          '<circle class="dot" cx="' + v.x + '" cy="' + v.y + '" r="19"/>' +
+          (tag ? '<text class="tag" x="' + v.x + '" y="' + (v.y + 3.5) + '" text-anchor="middle">' + (tag === 'PPS' ? 'PPS' : '▶') + '</text>' : '') +
+          GQLabels.nameSvg(lay, v.id, v.name) + '</g>';
+      });
+
+      const E0 = P(node(end));
+      const lorry = '<text class="lorry" x="' + E0.x + '" y="' + (E0.y - 25) + '" text-anchor="middle">🚚</text>';
+      $('svg').innerHTML = roads + over + labels + towns + lorry;
+      if (focused && $('n' + focused)) $('n' + focused).focus();
+    }
+
+    function renderReadout() {
+      const r = run.route;
+      $('lvl-trail').textContent = r.nodes.map(id => node(id).name).join(' → ');
+      const km = E.total(run.g, r.edges, 'w');
+      $('lvl-total').innerHTML = run.key === 'm'
+        ? E.total(run.g, r.edges, 'm') + '<small> min · ' + km + ' km</small>'
+        : km + '<small> km</small>';
+      const arrived = endOf() === run.t, busy = run.phase !== 'play' || !!run.driving;
+      $('btn-send').disabled = !arrived || busy;
+      $('btn-send').classList.toggle('pulse', arrived && !busy);
+      $('btn-undo').disabled = !r.edges.length || busy;
+      $('btn-reset').disabled = !r.edges.length || busy;
+      $('btn-hint').disabled = busy;
+      $('btn-learn').disabled = busy;
+    }
+
+    function renderBanner() {
+      if (!run.closeFired) { $('lvl-banner').innerHTML = ''; return; }
+      const e = run.g.edges[run.L.close];
+      $('lvl-banner').innerHTML = '<div class="banner">📻 ' + T(
+        'News flash: the ' + node(e.a).name + ' – ' + node(e.b).name + ' road is flooded and closed! Find another way.',
+        'Berita terkini: jalan ' + node(e.a).name + ' – ' + node(e.b).name + ' dinaiki air dan ditutup! Cari jalan lain.') + '</div>';
+    }
+
+    function say(msg, warn) { if (warn && msg) SFX.play('wrong'); $('say').textContent = msg || ''; $('say').classList.toggle('warn', !!warn); }
+    function shake(id) {
+      const el = $(id); if (!el) return;
+      el.classList.remove('shake'); void el.getBBox(); el.classList.add('shake');
+      el.addEventListener('animationend', () => el.classList.remove('shake'), { once: true });
+    }
+
+    /* ============================================================
+       10. LEVEL — play
+       ============================================================ */
+    function fireClosure() {
+      if (run.L.close == null || run.closeFired) return;
+      run.closeFired = true;
+      run.closed.add(run.L.close);
+      const k = run.route.edges.indexOf(run.L.close);
+      if (k >= 0) { run.route.edges.length = k; run.route.nodes.length = k + 1; }
+      renderBanner();
+    }
+
+    function tapEdge(i) {
+      if (run.phase !== 'play' || run.driving) return;
+      const e = run.g.edges[i], r = run.route, end = endOf();
+      if (r.edges.length && r.edges[r.edges.length - 1] === i) return undo();
+      if (run.closed.has(i)) { shake('e' + i); return say(T('This road is closed — banjir. Find another way.', 'Jalan ini ditutup kerana banjir. Cari jalan lain.'), true); }
+      if (end === run.t) return say(T('The lorry is at the PPS. Send it, or undo a road.', 'Lori sudah tiba di PPS. Hantar lori itu, atau buat asal satu jalan.'));
+      if (e.a !== end && e.b !== end) {
+        shake('e' + i); shake('l' + i);
+        return say(T("That road doesn't start from " + node(end).name + ', where the lorry is now.',
+          'Jalan itu tidak bermula dari ' + node(end).name + ', tempat lori berada sekarang.'), true);
+      }
+      const to = e.a === end ? e.b : e.a;
+      if (r.nodes.includes(to)) {
+        shake('n' + to);
+        return say(T('The lorry has already been to ' + node(to).name + '. A route never needs to pass a town twice.',
+          'Lori sudah melalui ' + node(to).name + '. Laluan tidak perlu melalui pekan yang sama dua kali.'), true);
+      }
+      r.nodes.push(to); r.edges.push(i);
+      fireClosure();
+      afterMove();
+    }
+
+    function tapNode(id) {
+      if (run.phase !== 'play' || run.driving) return;
+      const end = endOf();
+      if (id === end) { if (run.route.edges.length) undo(); return; }
+      const idx = run.g.edges.findIndex((e, i) => ((e.a === end && e.b === id) || (e.b === end && e.a === id)) && !run.closed.has(i));
+      if (idx >= 0) return tapEdge(idx);
+      const closedIdx = run.g.edges.findIndex((e, i) => ((e.a === end && e.b === id) || (e.b === end && e.a === id)));
+      if (closedIdx >= 0) return tapEdge(closedIdx);
+      shake('n' + id);
+      say(T('No road joins ' + node(end).name + ' and ' + node(id).name + ' directly.',
+        'Tiada jalan yang terus menghubungkan ' + node(end).name + ' dan ' + node(id).name + '.'), true);
+    }
+
+    function afterMove() {
+      const end = endOf();
+      drawGraph(); renderReadout();
+      if (end === run.t) return say(T('Arrived! Happy with this route? Send the lorry.', 'Lori sudah tiba! Adakah anda berpuas hati dengan laluan ini? Jika ya, hantar lori itu.'));
+      const open = E.neighbours(run.g, end, run.closed).filter(nb => !run.route.nodes.includes(nb.to));
+      if (!open.length) { shake('n' + end); return say(T('Dead end — every road from here goes somewhere you have been. Undo a road.', 'Ini jalan mati. Setiap jalan dari sini menuju ke tempat yang sudah dilalui. Buat asal satu jalan.'), true); }
+      say('');
+    }
+
+    function undo() {
+      if (!run.route.edges.length || run.driving) return;
+      run.route.edges.pop(); run.route.nodes.pop();
+      drawGraph(); renderReadout(); say('');
+    }
+
+    $('svg').addEventListener('click', e => {
+      const t = e.target.closest('[data-edge],[data-node]');
+      if (!t) return;
+      if (t.dataset.node) tapNode(t.dataset.node); else tapEdge(+t.dataset.edge);
+    });
+    $('svg').addEventListener('keydown', e => {
+      const t = e.target.closest('[data-node]');
+      if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapNode(t.dataset.node); }
+    });
+    $('btn-undo').addEventListener('click', undo);
+    $('btn-reset').addEventListener('click', () => {
+      if (run.driving) return;
+      run.route = { nodes: [run.s], edges: [] };
+      drawGraph(); renderReadout(); say('');
+    });
+    $('btn-map').addEventListener('click', () => { clearInterval(clockTimer); renderMap(); show('map'); });
+
+    /* ---------- hint & learn ---------- */
+    $('btn-hint').addEventListener('click', () => {
+      if (run.driving) return;
+      fireClosure();
+      if (!run.hints) run.hints = 1;
+      const best = E.solve(run.g, run.s, run.t, run.key, run.closed).best;
+      const mids = best.nodes.slice(1, -1);
+      run.hintNode = mids[Math.floor((mids.length - 1) / 2)];
+      run.aid = 'hint';
+      drawGraph(); renderReadout(); renderAid();
+    });
+    $('btn-learn').addEventListener('click', () => {
+      if (run.driving) return;
+      fireClosure();
+      run.learn = 1;
+      run.aid = 'learn';
+      run.overlay = { edges: E.solve(run.g, run.s, run.t, run.key, run.closed).best.edges };
+      drawGraph(); renderReadout(); renderAid();
+    });
+
+    function routeName(r) { return r.nodes.map(id => node(id).name.replace(/^PPS /, 'PPS ')).join(' → '); }
+
+    function renderAid() {
+      if (!run.aid) { $('aid').innerHTML = ''; return; }
+      if (run.aid === 'hint') {
+        const nm = node(run.hintNode).name;
+        $('aid').innerHTML = '<div class="note warn"><h3>' + T('Hint', 'Petunjuk') + ' <span class="pill part">' + T('no-hint bonus lost', 'bonus tanpa petunjuk hilang') + '</span></h3><p>' +
+          (run.key === 'm'
+            ? T('Look at the minutes, not the km. The fastest route passes through <b class="ink">' + nm + '</b> (the dashed ring).',
+              'Lihat minit, bukan km. Laluan paling pantas melalui <b class="ink">' + nm + '</b> (bulatan bertitik).')
+            : T('The shortest route passes through <b class="ink">' + nm + '</b> (the dashed ring). Before you choose each road, ask: what is the total so far?',
+              'Laluan terpendek melalui <b class="ink">' + nm + '</b> (bulatan bertitik). Sebelum memilih setiap jalan, tanya diri anda berapakah jumlah jarak setakat ini.')) +
+          '</p></div>';
+        return;
+      }
+      const sol = E.solve(run.g, run.s, run.t, run.key, run.closed);
+      const rows = sol.routes.slice(0, 6).map((r, k) =>
+        '<tr class="' + (k === 0 ? 'best' : '') + '"><td>' + routeName(r) + (k === 0 ? ' ✓' : '') + '</td><td class="num">' + r.edges.length + '</td>' +
+        '<td class="num">' + r.km + ' km</td>' + (run.key === 'm' ? '<td class="num">' + r.min + ' min</td>' : '') + '</tr>').join('');
+      $('aid').innerHTML = '<div class="note"><h3>' + T('Learn: add up every route', 'Belajar: jumlahkan setiap laluan') +
+        ' <span class="pill alert">−10 XP</span></h3><p>' +
+        (run.key === 'm'
+          ? T('Each route’s time is the sum of the minutes on its roads. The smallest total is the fastest route — dotted in blue on the map.',
+            'Masa setiap laluan ialah hasil tambah minit pada jalan-jalannya. Jumlah terkecil ialah laluan paling pantas. Laluan ini ditunjukkan dengan garis biru bertitik pada peta.')
+          : T('Each route’s length is the sum of the weights on its roads. The smallest total is the <b class="ink">shortest path</b> — dotted in blue on the map.',
+            'Panjang setiap laluan ialah hasil tambah pemberat pada jalan-jalannya. Jumlah terkecil ialah <b class="ink">laluan terpendek</b>. Laluan ini ditunjukkan dengan garis biru bertitik pada peta.')) +
+        '</p><table><tr><th>' + T('Route', 'Laluan') + '</th><th class="num">' + T('Roads', 'Jalan') + '</th><th class="num">km</th>' +
+        (run.key === 'm' ? '<th class="num">min</th>' : '') + '</tr>' + rows + '</table>' +
+        (sol.routes.length > 6 ? '<p class="muted" style="margin:6px 0 0;">' + T('+ ' + (sol.routes.length - 6) + ' longer routes not shown', '+ ' + (sol.routes.length - 6) + ' laluan lebih panjang tidak ditunjukkan') + '</p>' : '') +
+        '</div>';
+    }
+
+    /* ============================================================
+       11. SUBMIT → feedback → quick check → XP
+       ============================================================ */
+    /* One row per attempt, for every world. The caller supplies world, level,
+       correct, optimal, score_xp, mistake_tag, hints_used, learn_used, time_s. */
+    function logAttempt(a) {
+      const d = new Date(), p = x => String(x).padStart(2, '0');
+      const row = Object.assign({
+        attempt_id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
+        timestamp: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()),
+        class_code: st.classCode, student_code: studentCode(), group: st.group || '', boss_tool_choice: ''
+      }, a);
+      if (window.LIVES) LIVES.onAttempt(row);              // hearts: adds hearts_left, fell, lives_on, game_version
+      else row.game_version = window.STUDY ? STUDY.version() : '6';
+      st.attempts.push(row);
+      if (window.LEARNOFFER) LEARNOFFER.onAttempt(row);    // after 2 wrong tries on a level: offer the Learn note
+    }
+    const logW3 = a => logAttempt(Object.assign({ world: 3, level: run.i + 1, hints_used: run.hints, learn_used: run.learn, time_s: secs() }, a));
+
+    /* Shared end of a level: keep the best score, mark it done, log it. */
+    function finishLevel(w, i, parts, time, hints, learn, extra) {
+      if (window.LIVES) parts = LIVES.adjustParts(w, i, parts);   // a rest stop on this level: 70% of the XP
+      if (window.LEARNOFFER) parts = LEARNOFFER.adjustParts(w, i, parts);   // Learn opened from the offer costs no XP
+      if (STUDY_ON) setTimeout(sendQuiet, 400);                     // study: results go to the lecturer as the student plays
+      const key = lvKey(w, i), score = parts.reduce((a, p) => a + p[2], 0), prev = st.best[key] || 0;
+      st.best[key] = Math.max(prev, score);
+      st.done[key] = true;
+      st.stars = st.stars || {};
+      const stars = FUN.stars(parts), prevStars = st.stars[key] || 0;
+      st.stars[key] = Math.max(prevStars, stars);
+      logAttempt(Object.assign({ world: w, level: i + 1, correct: true, optimal: true, score_xp: score, mistake_tag: '', hints_used: hints, learn_used: learn, time_s: time }, extra || {}));
+      return { parts, score, prev, stars, prevStars };
+    }
+    function giveBadges(keys) {
+      const fresh = keys.filter(k => !st.badges.includes(k));
+      fresh.forEach(k => st.badges.push(k));
+      save();
+      fresh.forEach((k, j) => setTimeout(() => { SFX.play('badge'); toast('🏅 ' + T('Badge: ', 'Lencana: ') + tt(BADGES.find(b => b.k === k).name)); }, 1000 + j * 900));
+    }
+
+    $('btn-send').addEventListener('click', () => {
+      const res = E.checkRoute(run.g, run.s, run.t, run.key, run.closed, run.route.edges);
+      if (!res.valid || run.driving) return;
+      const solveTime = secs(), r = run;             // the clock stops when the lorry leaves
+      r.driving = true; renderReadout(); $('lvl-clock').textContent = '⏱ ' + solveTime + ' / ' + r.L.target + ' s';
+      FUN.drive($('svg').querySelector('.lorry'), r.route.nodes.map(id => P(node(id))), () => {
+        r.driving = false;
+        if (run !== r || current !== 'level') return;  // the student left mid-drive: judge nothing
+        renderReadout();
+        judgeRoute(res, solveTime);
+      });
+    });
+    function judgeRoute(res, solveTime) {
+      run.aid = null; renderAid();
+      const best = res.sol.best, u = unit();
+
+      if (!res.optimal) {
+        FUN.bump($('svg').parentElement);
+        SFX.play('wrong');
+        if (!run.daily) {                              // the daily stays on this device
+          st.streak = 0;
+          st.best[lvKey(3, run.i)] = Math.max(st.best[lvKey(3, run.i)] || 0, 30);
+          // study: "correct" means the shortest route, so a longer valid route is not yet correct
+          logW3({ correct: !STUDY_ON, optimal: false, score_xp: 30, mistake_tag: res.tag, time_s: solveTime });
+          save();
+        }
+        const extra = {
+          fewest_edges_not_shortest: T('You picked a route with the fewest roads. Fewer roads doesn’t always mean fewer km.',
+            'Anda memilih laluan dengan jalan paling sedikit. Bilangan jalan yang sedikit tidak semestinya bermaksud jarak yang pendek.'),
+          chose_distance_not_time: T('This is the shortest route in km — but the mission is about time. Check the minutes.',
+            'Ini laluan terpendek dalam km, tetapi misi ini tentang masa. Semak minit.'),
+          valid_not_optimal: T('Somewhere a road that looked short led to a long total. Compare the totals, not single roads.',
+            'Ada jalan yang nampak pendek, tetapi jumlah jaraknya panjang. Bandingkan jumlah, bukan satu-satu jalan.')
+        }[res.tag];
+        $('panel').innerHTML = '<div class="note warn"><div class="kicker" style="margin-bottom:4px;">' + T('Step 2 of 2', 'Langkah 2 daripada 2') + '</div><h3>' +
+          T('Valid route. Can you find a ' + (u === 'min' ? 'faster' : 'shorter') + ' one?', 'Laluan sah. Bolehkah anda cari laluan yang lebih ' + (u === 'min' ? 'pantas' : 'pendek') + '?') +
+          '</h3><p>' + T('Your route: <b class="ink">' + res.cost + ' ' + u + '</b> — best possible: <b class="ink">' + best.cost + ' ' + u + '</b>. ',
+            'Laluan anda ialah <b class="ink">' + res.cost + ' ' + u + '</b>, tetapi laluan terbaik ialah <b class="ink">' + best.cost + ' ' + u + '</b>. ') + extra + '</p>' +
+          '<div class="row"><button class="btn sm" id="btn-again">' + T('Find a ' + (u === 'min' ? 'faster' : 'shorter') + ' route', 'Cari laluan yang lebih ' + (u === 'min' ? 'pantas' : 'pendek')) + '</button>' +
+          '<span class="muted">' + (run.daily ? T('Mistakes cost nothing — try again.', 'Kesilapan tidak merugikan anda — cuba lagi.') : T('+30 XP banked. Mistakes cost nothing — your best score counts.', '+30 XP disimpan. Kesilapan tidak merugikan anda kerana markah terbaik anda yang dikira.')) + '</span></div></div>';
+        $('btn-again').addEventListener('click', () => {
+          $('panel').innerHTML = '';
+          run.route = { nodes: [run.s], edges: [] };
+          drawGraph(); renderReadout(); say('');
+        });
+        $('panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      run.phase = 'check'; run.solveTime = solveTime; run.lastCheck = res;
+      drawGraph(); renderReadout(); say('');
+      renderPanel();
+      $('panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* The quick check asks about the idea, not the answer — it earns the reasoning XP. */
+    function quickCheck() {
+      const sol = E.solve(run.g, run.s, run.t, run.key, run.closed), best = sol.best;
+      if (run.key === 'm') {
+        const km = E.solve(run.g, run.s, run.t, 'w', run.closed).best;
+        return {
+          cmp: km, answer: E.sameRoute(km.edges, best.edges) ? 'same' : 'longer',
+          q: T('The route with the shortest <b class="ink">distance</b> is ' + km.km + ' km. Compared with your route, how long does it take?',
+            'Laluan dengan <b class="ink">jarak</b> terpendek ialah ' + km.km + ' km. Berbanding laluan anda, berapa lamakah masa yang diambil oleh laluan itu?'),
+          opts: [['longer', T('It takes longer', 'Ia mengambil masa lebih lama')], ['same', T('It is my route', 'Itulah laluan saya')], ['shorter', T('It is faster', 'Ia lebih pantas')]],
+          explain: ok => T((ok ? 'Right — ' : 'Look at the blue dots: ') + 'the shortest route takes ' + km.min + ' min, your route ' + best.min + ' min. Shortest in km is not always fastest.',
+            (ok ? 'Betul. ' : 'Lihat titik biru. ') + 'Laluan terpendek mengambil masa ' + km.min + ' minit, manakala laluan anda mengambil masa ' + best.min + ' minit. Terpendek dalam km tidak semestinya paling pantas.')
+        };
+      }
+      const f = sol.fewest, same = E.sameRoute(f.edges, best.edges);
+      return {
+        cmp: f, answer: same ? 'same' : 'longer',
+        q: T('Now think about the route with the <b class="ink">fewest roads</b> (' + sol.minHops + ' roads). Compared with your route, its distance is…',
+          'Sekarang fikirkan laluan dengan <b class="ink">jalan paling sedikit</b> (' + sol.minHops + ' jalan). Berbanding laluan anda, jarak laluan itu…'),
+        opts: [['longer', T('Longer than mine', 'Lebih jauh daripada laluan saya')], ['same', T('Exactly my route', 'Sama dengan laluan saya')], ['shorter', T('Shorter than mine', 'Lebih dekat daripada laluan saya')]],
+        explain: ok => same
+          ? T((ok ? 'Right — ' : 'Not quite — ') + 'here the route with the fewest roads is also the shortest. That won’t always happen. Watch for it in the next levels.',
+            (ok ? 'Betul. ' : 'Belum tepat. ') + 'Di sini, laluan dengan jalan paling sedikit juga merupakan laluan terpendek. Ini tidak selalu berlaku. Perhatikan pada tahap seterusnya.')
+          : T((ok ? 'Right — ' : 'Look at the blue dots: ') + 'the ' + f.edges.length + '-road route is ' + f.km + ' km, but yours is ' + best.km + ' km. Fewer roads, more km.',
+            (ok ? 'Betul. ' : 'Lihat titik biru. ') + 'Laluan ' + f.edges.length + ' jalan ialah ' + f.km + ' km, tetapi laluan anda hanya ' + best.km + ' km. Walaupun jalannya lebih sedikit, jaraknya lebih jauh.')
+      };
+    }
+
+    function renderPanel() {
+      if (run.phase === 'play') { $('panel').innerHTML = ''; return; }
+      const res = run.lastCheck, u = unit();
+      const head = '<div class="note ok"><h3>' + T('Best possible route! ', 'Laluan terbaik! ') + res.cost + ' ' + u + '</h3><p>' +
+        T('No route is ' + (u === 'min' ? 'faster' : 'shorter') + '. The engine checked all ' + res.sol.routes.length + ' routes.',
+          'Tiada laluan yang lebih ' + (u === 'min' ? 'pantas' : 'pendek') + '. Enjin telah menyemak kesemua ' + res.sol.routes.length + ' laluan.') + '</p></div>';
+
+      if (run.phase === 'check') {
+        const qc = quickCheck();
+        $('panel').innerHTML = head + '<div class="note"><h3>' + T('Quick check', 'Semakan pantas') + ' <span class="pill new">+20 XP</span></h3><p>' + qc.q + '</p>' +
+          '<div class="opts">' + qc.opts.map(o => '<button class="opt" data-opt="' + o[0] + '">' + o[1] + '</button>').join('') + '</div><div id="qc-out"></div></div>';
+        $('panel').querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => answerCheck(b.dataset.opt)));
+        return;
+      }
+      // phase 'xp'
+      if (run.daily) { $('panel').innerHTML = head + dailyCardHtml(run.xp); wireDaily($('panel')); return; }
+      $('panel').innerHTML = head + xpCardHtml(3, run.i, run.xp);
+      wireXp($('panel'), 3, run.i);
+    }
+
+    function answerCheck(pick) {
+      const qc = quickCheck(), ok = pick === qc.answer;
+      SFX.play(ok ? 'right' : 'wrong');
+      run.reasoning = ok;
+      run.overlay = { edges: qc.cmp.edges };
+      drawGraph();
+      $('panel').querySelectorAll('[data-opt]').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.opt === qc.answer) b.classList.add('right');
+        else if (b.dataset.opt === pick) b.classList.add('wrong');
+      });
+      $('qc-out').innerHTML = '<p style="margin:12px 0 12px;">' + qc.explain(ok) + '</p>' +
+        '<button class="btn sm" id="btn-score">' + T('See my XP', 'Lihat XP saya') + '</button>';
+      $('btn-score').addEventListener('click', award);
+    }
+
+    function award() {
+      const L = run.L;
+      const parts = [
+        ['correct', T('Best route', 'Laluan terbaik'), 60],
+        ['reasoning', T('Quick check', 'Semakan pantas'), run.reasoning ? 20 : 0],
+        ['nohint', T('No hint or Learn', 'Tanpa petunjuk atau Belajar'), (run.hints || run.learn) ? 0 : 10],
+        ['speed', T('Speed · under ', 'Kelajuan · bawah ') + L.target + ' s (' + run.solveTime + ' s)', run.solveTime <= L.target ? 10 : 0]
+      ];
+      if (run.learn) parts.push(['learn', T('Used Learn', 'Guna Belajar'), -10]);
+      if (run.daily) {
+        st.daily = st.daily || {};
+        const day = FUN.dayKey(), stars = FUN.stars(parts), prevStars = st.daily[day] || 0;
+        if (!prevStars) st.daily[day] = stars;          // only today's first clear counts: a replay is from memory
+        save();
+        run.xp = { parts, score: parts.reduce((a, p) => a + p[2], 0), prev: 0, stars, prevStars: 0, practice: prevStars, daily: true };
+      } else {
+        run.xp = finishLevel(3, run.i, parts, run.solveTime, run.hints, run.learn);
+        st.streak = (st.streak || 0) + 1;
+        giveBadges(st.streak >= 5 ? ['first_connection', 'road_master'] : ['first_connection']);
+      }
+
+      run.phase = 'xp';
+      clearInterval(clockTimer);
+      $('lvl-clock').textContent = run.solveTime + ' s';
+      renderPanel();
+    }
+
+    /* The XP card and its buttons, shared by every world. */
+    /* A level's fanfare plays once, when its XP card first appears — plus a
+       bigger one and a toast when the new XP reaches the next rank. */
+    const celebrated = new WeakSet();
+    function celebrate(x) {
+      if (celebrated.has(x)) return;
+      celebrated.add(x);
+      if (x.stars) { setTimeout(() => FUN.confetti(x.stars), 150); FUN.chime(x.stars); }
+      const r = rankOf(totalXP());
+      if (r > (st.rankSeen || 0)) {
+        st.rankSeen = r; save();
+        SFX.play('rank'); toast('⭐ ' + T('New rank: ', 'Pangkat baharu: ') + tt(RANKS[r]));
+      } else SFX.play('win');
+    }
+    function xpCardHtml(w, i, x) {
+      celebrate(x);
+      const last = i === levelsOf(w).length - 1;
+      const rows = x.parts.map(p => '<div class="xp-row' + (p[2] === 0 ? ' zero' : '') + '"><span>' + p[1] + '</span><b>' + (p[2] > 0 ? '+' : '') + p[2] + '</b></div>').join('');
+      let next;
+      if (last && w === 7) next = '<button class="btn" data-go="map">' + T('Back to map', 'Kembali ke peta') + '</button>';
+      else if (last && w !== 7 && !st.discovered[w]) next = '<button class="btn" data-go="discover">' + T('Discover the rule →', 'Temui peraturannya →') + '</button>';
+      else if (last) next = '<button class="btn" data-go="map">' + T('Back to map', 'Kembali ke peta') + '</button>';
+      else next = '<button class="btn" data-go="next">' + (w === 7 ? T('Next mission →', 'Misi seterusnya →') : T('Next level →', 'Tahap seterusnya →')) + '</button>';
+      return '<div class="note xp-reward" style="background:#fff;"><h3>' + (w === 7 ? T('Mission ', 'Misi ') : T('Level ', 'Tahap ')) + (i + 1) + T(' cleared', ' selesai') + '</h3>' + (x.stars ? FUN.starCard(x) : '') + rows +
+        '<div class="xp-total"><span class="muted">' +
+        (x.score > x.prev ? T('New best for this level', 'Markah terbaik baharu untuk tahap ini') : T('Your best stays ', 'Markah terbaik kekal ') + x.prev) +
+        '</span><b>' + x.score + ' XP</b></div>' +
+        submitNote(w, i) +
+        '<div class="row" style="margin-top:14px;">' + next +
+        '<button class="btn ghost sm" data-go="replay">' + T('Replay', 'Main semula') + '</button></div></div>';
+    }
+    function dailyCardHtml(x) {
+      celebrate(x);
+      const n = FUN.streak(st.daily);
+      return '<div class="note xp-reward" style="background:#fff;"><h3>' + T('Daily Challenge cleared', 'Cabaran Harian selesai') + '</h3>' + FUN.starCard(x) +
+        (x.practice ? '<p class="star-hint" style="margin:0 0 8px;">' + T('Practice run — today’s result stays at ' + x.practice + ' ★. Only your first clear counts.', 'Latihan — keputusan hari ini kekal ' + x.practice + ' ★. Hanya penyelesaian pertama dikira.') + '</p>' : '') +
+        '<div class="daily-streak big">🔥 <b>' + n + '</b> ' + T(n === 1 ? 'day in a row' : 'days in a row', 'hari berturut-turut') + '</div>' + FUN.week(st.daily) +
+        '<p class="muted" style="margin:10px 0 0;">' + T('A new map appears tomorrow. Daily Challenges stay on this device — they don’t change your class results.',
+          'Peta baharu muncul esok. Cabaran Harian disimpan pada peranti ini sahaja — ia tidak mengubah keputusan kelas anda.') + '</p>' +
+        '<div class="row" style="margin-top:14px;"><button class="btn" data-go="map">' + T('Back to map', 'Kembali ke peta') + '</button>' +
+        '</div></div>';
+    }
+    function wireDaily(el) {
+      el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.go === 'daily') startDaily(); else { renderMap(); show('map'); }
+      }));
+    }
+    function renderDailyCard() {
+      const el = $('daily-card'); if (!el) return;
+      if (window.STUDY && !STUDY.extras()) { el.className = ''; el.innerHTML = ''; return; }
+      const open = !!st.done[lvKey(3, 0)], today = (st.daily || {})[FUN.dayKey()] || 0, n = FUN.streak(st.daily);
+      el.className = 'daily-card' + (open ? '' : ' locked') + (today ? ' done' : '');
+      el.innerHTML = '<div class="daily-main"><div class="kicker">' + T('DAILY CHALLENGE', 'CABARAN HARIAN') + ' · ' +
+        new Date().toLocaleDateString(T('en-GB', 'ms-MY'), { weekday: 'short', day: 'numeric', month: 'short' }) + '</div>' +
+        '<h2>' + (today ? T('Today’s map: done ', 'Peta hari ini: selesai ') + FUN.row(today) : T('A new map every day', 'Peta baharu setiap hari')) + '</h2>' +
+        '<p>' + (open ? T('Same map for your whole class. Shortest route, best stars, keep the streak.', 'Peta yang sama untuk seluruh kelas. Laluan terpendek, bintang terbaik, kekalkan rentetan.')
+          : T('Clear World 3 · Level 1 to unlock.', 'Selesaikan Dunia 3 · Tahap 1 untuk membuka.')) + '</p></div>' +
+        '<div class="daily-side"><div class="daily-streak">🔥 <b>' + n + '</b> <span>' + T('day streak', 'hari berturut') + '</span></div>' + FUN.week(st.daily) +
+        (open ? '<button class="btn' + (today ? ' ghost sm' : ' pulse') + '" id="btn-daily">' + (today ? T('Practise again', 'Berlatih lagi') : T('Play today’s map →', 'Main peta hari ini →')) + '</button>' : '') + '</div>';
+      if (open) $('btn-daily').addEventListener('click', startDaily);
+    }
+    function wireXp(el, w, i) {
+      el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+        const go = b.dataset.go;
+        if (go === 'next') WORLD[w].start(i + 1);
+        else if (go === 'replay') WORLD[w].start(i);
+        else if (go === 'discover') openDiscover(w);
+        else if (go === 'submit') submitNow();
+        else { renderMap(); show('map'); }
+      }));
+    }
+
+    /* ============================================================
+       12. DISCOVER — the student states the rule, then gets the term
+       ============================================================ */
+    let discoverPick = null, discoverWorld = 3;
+    function openDiscover(w) { discoverWorld = w; renderDiscover(); show('discover'); }
+    function renderDiscover() {
+      if (WORLD[discoverWorld] && WORLD[discoverWorld].renderDiscover) return WORLD[discoverWorld].renderDiscover();
+      const opts = [
+        ['a', T('The route with the fewest roads is always the shortest.', 'Laluan dengan jalan paling sedikit sentiasa merupakan laluan terpendek.')],
+        ['b', T('Fewest roads is not always shortest distance — you have to add up the weights.', 'Laluan dengan jalan paling sedikit tidak semestinya mempunyai jarak terpendek. Anda perlu menjumlahkan pemberat.')],
+        ['c', T('The shortest road leaving the start is always on the best route.', 'Jalan terpendek yang keluar dari titik mula sentiasa berada pada laluan terbaik.')]
+      ];
+      const answered = discoverPick !== null || st.discovered[3];
+      const pick = discoverPick || (st.discovered[3] ? 'b' : null);
+      let html = '<div class="badge">' + T('World 3 · Discover', 'Dunia 3 · Temui') + '</div>' +
+        '<h1>' + T('What did you <span class="script">notice?</span>', 'Apa yang anda <span class="script">perasan?</span>') + '</h1>' +
+        '<p>' + T('Think back over the five levels. Which statement is always true?', 'Fikirkan semula lima tahap tadi. Pernyataan manakah yang sentiasa benar?') + '</p>' +
+        '<div class="opts">' + opts.map(o => '<button class="opt' + (answered ? (o[0] === 'b' ? ' right' : o[0] === pick ? ' wrong' : '') : '') + '" data-pick="' + o[0] + '"' + (answered ? ' disabled' : '') + '>' + o[1] + '</button>').join('') + '</div>';
+
+      if (answered) {
+        const why = pick === 'b' ? T('Exactly. You found it before anyone told you.', 'Tepat sekali. Anda menemuinya sebelum sesiapa memberitahu.')
+          : pick === 'a' ? T('Remember Level 2: the 2-road route was 44 km, but the best was 30 km with 3 roads.', 'Ingat Tahap 2. Laluan 2 jalan ialah 44 km, tetapi laluan terbaik ialah 30 km dengan 3 jalan.')
+            : T('Remember Level 1: the shortest road out of Temerloh (8 km) was not on the best route.', 'Ingat Tahap 1. Jalan terpendek keluar dari Temerloh (8 km) tidak berada pada laluan terbaik.');
+        const term = (a, b, d1, d2) => '<div class="tcard"><b>' + T(a, b) + '</b><i>' + T(b, a) + '</i><span>' + T(d1, d2) + '</span></div>';
+        html += '<p style="margin-top:16px;"><b class="ink">' + why + '</b></p>' +
+          '<div class="sec-title" style="margin-top:22px;">' + T('Now it has a name', 'Kini ia ada nama') + '</div>' +
+          '<div class="terms">' +
+          term('Weight', 'Pemberat', 'The value on an edge — a distance, a time or a cost.', 'Pemberat ialah nilai pada tepi, seperti jarak, masa atau kos.') +
+          term('Weighted graph', 'Graf berpemberat', 'A graph whose edges carry weights, like your road map.', 'Graf berpemberat ialah graf yang tepinya mempunyai pemberat, seperti peta jalan anda.') +
+          term('Shortest path', 'Laluan terpendek', 'The path between two vertices with the smallest total weight.', 'Laluan terpendek ialah lorong antara dua bucu dengan jumlah pemberat yang paling kecil.') +
+          '</div>' +
+          '<div class="row" style="margin-top:24px;"><button class="btn" id="btn-disc-map">' + T('Back to map', 'Kembali ke peta') + '</button>' +
+          '<span class="muted">' + (st.discovered[3] ? T('+20 XP for discovering', '+20 XP kerana menemui') : '') + '</span></div>';
+      }
+      $('screen-discover').innerHTML = html;
+      $('screen-discover').querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+        discoverPick = b.dataset.pick;
+        if (discoverPick === 'b' && !st.discovered[3]) { st.discovered[3] = true; save(); }
+        SFX.play(discoverPick === 'b' ? 'discover' : 'wrong');
+        renderDiscover();
+        if (discoverPick !== 'b') setTimeout(() => { discoverPick = null; renderDiscover(); }, 4200);
+      }));
+      const back = $('btn-disc-map');
+      if (back) back.addEventListener('click', () => { discoverPick = null; renderMap(); show('map'); });
+    }
+
+    /* ============================================================
+       13. MY PROGRESS  +  submit results to the teacher's Sheet
+       ============================================================ */
+    function renderProgress() {
+      const xp = totalXP(), r = rankOf(xp);
+      const trail = (w, i) => {
+        const a = st.attempts.filter(x => x.world === w && x.level === i + 1).slice(-8);
+        return a.length ? a.map(x => x.optimal ? '✓' : '✗').join(' → ') : '—';
+      };
+      const worldCard = w => {
+        const m = Math.round(mastery(w.n));
+        const attempted = st.attempts.some(a => a.world === w.n) || levelsOf(w.n).some((_, i) => st.done[lvKey(w.n, i)] || st.best[lvKey(w.n, i)] > 0);
+        const locked = w.bonus && !bonusOpen();
+        const cleared = levelsOf(w.n).filter((_, i) => st.done[lvKey(w.n, i)]).length;
+        return '<details class="progress-world"' + (attempted ? ' open' : '') + '><summary><span><b>' +
+          (w.n === 7 ? '' : T('World ', 'Dunia ') + w.n + ' · ') + tt(w.name) + '</b><small>' + cleared + ' / ' + levelsOf(w.n).length + T(' levels cleared', ' tahap selesai') + '</small></span>' +
+          '<span class="pill ' + (!attempted ? 'new' : m >= 70 ? 'done' : 'part') + '">' + (locked ? T('Locked', 'Terkunci') : !attempted ? T('Not started', 'Belum mula') : m + '%') + '</span></summary>' +
+          '<div class="progress-detail"><progress max="100" value="' + m + '" aria-label="' + tt(w.name) + ' ' + T('mastery', 'penguasaan') + '"></progress>' +
+          levelsOf(w.n).map((L, i) => '<div class="progress-level"><span><b>' + (i + 1) + '</b> · ' + tt(L.title) + '<small>' + trail(w.n, i) + '</small></span><b>' + (st.best[lvKey(w.n, i)] || 0) + ' XP</b>' +
+            '<button class="btn ghost sm" data-revisit-world="' + w.n + '" data-revisit-level="' + i + '"' + (locked || !unlocked(w.n, i) ? ' disabled' : '') + '>' + T(st.done[lvKey(w.n, i)] ? 'Replay' : 'Play', st.done[lvKey(w.n, i)] ? 'Main semula' : 'Mula') + '</button></div>').join('') +
+          '</div></details>';
+      };
+      const unsent = st.attempts.length - st.sent + unsentTests().length;
+      $('screen-progress').innerHTML =
+        '<div class="kicker">' + whoOf(studentCode()) + ' · ' + st.classCode + (st.group ? ' · ' + T('Group ', 'Kumpulan ') + st.group : '') + '</div>' +
+        '<h1>' + T('My <span class="script">progress</span>', 'Kemajuan <span class="script">saya</span>') + '</h1>' +
+        '<p>' + T('Every attempt helps you learn. Replaying keeps your best score.', 'Setiap cubaan membantu anda belajar. Markah terbaik dikekalkan apabila bermain semula.') + '</p>' +
+        '<div class="player"><div class="kpi"><b>' + xp + ' XP</b><span>' + tt(RANKS[r]) + '</span></div>' +
+        '<div class="kpi"><b>' + coreCleared() + ' / ' + coreTotal() + '</b><span>' + T('core levels cleared', 'tahap teras selesai') + '</span></div>' +
+        '<div class="kpi"><b>' + st.badges.length + ' / ' + BADGES.length + '</b><span>' + T('badges earned', 'lencana diperoleh') + '</span></div></div>' +
+        '<div class="rank-track"><div class="row spread"><b>' + tt(RANKS[r]) + '</b><span>' + (r < RANKS.length - 1 ? T((500 - xp % 500) + ' XP to ', (500 - xp % 500) + ' XP lagi ke ') + tt(RANKS[r + 1]) : T('Highest rank reached!', 'Pangkat tertinggi dicapai!')) + '</span></div><progress max="500" value="' + (r < RANKS.length - 1 ? xp % 500 : 500) + '" aria-label="' + T('Progress to next rank', 'Kemajuan ke pangkat seterusnya') + '"></progress></div>' +
+        '<section class="sync-card"><div><h2>' + T('Your results', 'Keputusan anda') + '</h2><p>' + (unsent ? T(unsent + (unsent === 1 ? ' result ready to send to your teacher.' : ' results ready to send to your teacher.'), unsent + ' keputusan sedia dihantar kepada guru.') : st.attempts.length || st.tests.length ? T('All saved results have been sent.', 'Semua keputusan tersimpan telah dihantar.') : T('Play your first level to start your journey.', 'Main tahap pertama untuk memulakan pengembaraan anda.')) + '</p><small>' + T('Progress is saved on this device.', 'Kemajuan disimpan pada peranti ini.') + '</small></div><button class="btn" id="btn-submit"' + (unsent ? '' : ' disabled') + '>' + T('Submit results', 'Hantar keputusan') + '</button><div id="submit-msg" role="status" aria-live="polite"></div></section>' +
+        '<div class="sec-title">' + T('Your learning journey', 'Perjalanan pembelajaran anda') + '</div>' +
+        '<p class="muted">' + T('Open a world to view levels or play again. Mastery is your average best score across its levels.', 'Buka dunia untuk melihat tahap atau bermain semula. Penguasaan ialah purata markah terbaik bagi semua tahapnya.') + '</p>' +
+        WORLDS.filter(w => WORLD[w.n]).map(worldCard).join('') +
+        (WORLD[7] && Object.keys(st.best).some(k => k.indexOf('7-') === 0) ? worldCard({ n: 7, name: ['Boss Level', 'Tahap Bos'] }) : '') +
+        '<div class="sec-title">' + T('Your badge collection', 'Koleksi lencana anda') + '</div>' +
+        '<div class="badges">' + BADGES.map(b => '<div class="bdg' + (st.badges.includes(b.k) ? '' : ' off') + '"><b>' + (st.badges.includes(b.k) ? '🏅 ' : '') + tt(b.name) + '</b><span>' + tt(b.how) + '</span><small>' + T(st.badges.includes(b.k) ? 'Earned' : 'To unlock', st.badges.includes(b.k) ? 'Diperoleh' : 'Untuk dibuka') + '</small></div>').join('') + '</div>' +
+        (STUDY_ON ? '' : '<details class="class-board" id="class-board"><summary>' + T('Class board · this week', 'Papan kelas · minggu ini') + '</summary><div id="board"><p class="muted">' + T('Loading…', 'Memuatkan…') + '</p></div></details>') +
+        '<div class="row"><button class="btn" id="btn-prog-map">' + T('Continue exploring →', 'Teruskan pengembaraan →') + '</button><span class="muted">' + st.attempts.length + T(' attempts · ', ' cubaan · ') + st.attempts.reduce((a, x) => a + x.hints_used + x.learn_used, 0) + T(' hints & Learn used', ' petunjuk & Belajar digunakan') + '</span></div>';
+      $('btn-submit').addEventListener('click', sendResults);
+      $('btn-prog-map').addEventListener('click', () => { renderMap(); show('map'); });
+      if ($('class-board')) $('class-board').addEventListener('toggle', () => { if ($('class-board').open) loadBoard(); });
+      $('screen-progress').querySelectorAll('[data-revisit-world]').forEach(b => b.addEventListener('click', () => {
+        if (b.disabled) return;
+        const w = +b.dataset.revisitWorld, i = +b.dataset.revisitLevel;
+        if (!GQT.gate(() => WORLD[w].start(i))) WORLD[w].start(i);
+      }));
+    }
+
+    /* ---------- class board: teams first, then students (this week) ---------- */
+    let boardCache = null;
+    async function loadBoard() {
+      const el = $('board'); if (!el) return;
+      if (ENDPOINT.indexOf('PASTE_') === 0) { el.innerHTML = '<p class="muted">' + T('The class board appears once your teacher connects results.', 'Papan kelas dipaparkan setelah guru anda menyambungkan keputusan.') + '</p>'; return; }
+      if (boardCache && boardCache.cls === st.classCode && Date.now() - boardCache.at < 60000) return drawBoard(boardCache.data);
+      try {
+        const res = await fetch(ENDPOINT + '?action=board&class=' + encodeURIComponent(st.classCode), { redirect: 'follow' });
+        const data = await res.json();
+        if (!data.ok || !data.teams) throw new Error('old');
+        boardCache = { cls: st.classCode, at: Date.now(), data };
+        drawBoard(data);
+      } catch (e) {
+        if ($('board')) $('board').innerHTML = '<p class="muted">' + T('The class board isn’t available right now — it needs a connection and the latest results script.', 'Papan kelas tidak tersedia sekarang — ia memerlukan sambungan dan skrip keputusan terkini.') + '</p>';
+      }
+    }
+    function drawBoard(d) {
+      const el = $('board'); if (!el) return;
+      const me = studentCode(), mine = d.students.find(x => x.code === me), myTeam = mine ? mine.team : null;
+      const team = d.teams.find(t => t.team === myTeam);
+      if (team && team.members.length > 1 && team.members.every(m => m.xp > 0)) giveBadges(['team_player']);
+      const tRows = d.teams.slice(0, 8).map((t, k) => '<div class="lrow' + (t.team === myTeam ? ' me' : '') + '"><span><b>' + (k + 1) + '</b> · ' + esc(t.team) +
+        ' <span class="muted">(' + t.members.map(m => m.code === me ? '<b class="ink">' + esc(whoOf(m.code)) + '</b>' : esc(whoOf(m.code))).join(', ') + ')</span></span><b>' + t.xp + '</b></div>').join('');
+      const rank = d.students.findIndex(x => x.code === me);
+      const sRows = d.students.slice(0, 10).map((x, k) => '<div class="lrow' + (x.code === me ? ' me' : '') + '"><span><b>' + (k + 1) + '</b> · ' + esc(whoOf(x.code)) + '</span><b>' + x.xp + '</b></div>').join('') +
+        (rank >= 10 ? '<div class="lrow me"><span><b>' + (rank + 1) + '</b> · ' + esc(whoOf(me)) + '</span><b>' + d.students[rank].xp + '</b></div>' : '');
+      el.innerHTML = '<div class="grid2b"><div class="card"><h3 style="margin:0 0 4px;">' + T('Teams', 'Pasukan') + '</h3><p class="muted" style="margin:0 0 6px;">' +
+        T('Average XP per member — help your teammates.', 'Purata XP setiap ahli — bantu rakan sepasukan anda.') + '</p>' + (tRows || '<p class="muted">—</p>') + '</div>' +
+        '<div class="card"><h3 style="margin:0 0 6px;">' + T('Players', 'Pemain') + '</h3>' + (sRows || '<p class="muted">—</p>') + '</div></div>' +
+        '<p class="muted" style="margin-top:10px;">' + T('Counts results sent this week (from Monday). Use Submit results above to update yours. Team Player badge: every member of your team clears a level this week.',
+          'Mengira keputusan yang dihantar minggu ini (dari Isnin). Tekan Hantar keputusan di atas untuk mengemas kini markah anda. Lencana Pemain Pasukan: setiap ahli pasukan anda menyelesaikan satu tahap minggu ini.') + '</p>';
+    }
+
+    /* One POST carries attempt rows and test rows. Tests are only marked
+       sent when the Apps Script confirms them (testsReceived) — an older
+       script ignores tests, so they wait on the device instead of vanishing. */
+    const unsentTests = () => (st.tests || []).slice(st.testsSent || 0);
+    async function post(rows, tests) {
+      const res = await fetch(ENDPOINT, {
+        // text/plain avoids a CORS preflight that Apps Script cannot answer
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ rows, tests }), redirect: 'follow'
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'rejected');
+      return data;
+    }
+
+    async function sendResults() {
+      const rows = st.attempts.slice(st.sent), tests = unsentTests(), msg = $('submit-msg');
+      const nRows = st.attempts.length, nTests = (st.tests || []).length;     // counted before the wait: rows added meanwhile stay unsent
+      if (!rows.length && !tests.length) return;
+      if (ENDPOINT.indexOf('PASTE_') === 0) {
+        msg.textContent = T('Results aren’t connected yet — your teacher needs to add the results link. Your progress is safe on this device.',
+          'Keputusan belum disambungkan — guru anda perlu menambah pautan keputusan. Kemajuan anda selamat pada peranti ini.');
+        return;
+      }
+      $('btn-submit').disabled = true;
+      msg.textContent = T('Sending…', 'Menghantar…');
+      try {
+        const data = await post(rows, tests);
+        st.sent = Math.max(st.sent, nRows);
+        if (data.testsReceived != null) st.testsSent = Math.max(st.testsSent || 0, nTests);
+        save();
+        boardCache = null;
+        renderProgress();
+        $('submit-msg').textContent = STUDY_ON && GQT.postOpen()
+          ? T('Sent! Your results are with your lecturer. Now go back to the map and take the post-test.', 'Berjaya! Keputusan anda telah sampai kepada pensyarah. Sekarang kembali ke peta dan jawab ujian pasca.')
+          : GQT.postOpen()
+          ? T('Sent! Your results are with your teacher. Keep playing if you like — when you have finished, take the post-test on the map.', 'Berjaya! Keputusan anda telah sampai kepada guru. Teruskan bermain jika mahu — apabila sudah selesai, jawab ujian pasca di peta.')
+          : T('Sent! Your results are with your teacher. Keep playing — you can submit again any time.', 'Berjaya! Keputusan anda telah sampai kepada guru. Teruskan bermain — anda boleh hantar lagi bila-bila masa.');
+      } catch (err) {
+        $('btn-submit').disabled = false;
+        msg.textContent = T('That didn’t go through — check your connection and try again. Nothing is lost.',
+          'Tidak berjaya — semak sambungan anda dan cuba lagi. Tiada apa yang hilang.');
+      }
+    }
+
+    /** Study mode: send attempts and tests quietly after each cleared level. */
+    async function sendQuiet() {
+      const rows = st.attempts.slice(st.sent), tests = unsentTests();
+      if ((!rows.length && !tests.length) || ENDPOINT.indexOf('PASTE_') === 0) return;
+      const nRows = st.attempts.length, nTests = (st.tests || []).length;
+      try {
+        const data = await post(rows, tests);
+        st.sent = Math.max(st.sent, nRows);
+        if (data.testsReceived != null) st.testsSent = Math.max(st.testsSent || 0, nTests);
+        save();
+      } catch (e) { /* stays queued; Submit results tries again */ }
+    }
+
+    /** Called by tests.js right after a test: send it now, quietly. */
+    async function sendTests() {
+      const tests = unsentTests(), nTests = (st.tests || []).length;
+      if (!tests.length || ENDPOINT.indexOf('PASTE_') === 0) return;
+      try {
+        const data = await post([], tests);
+        if (data.testsReceived != null) { st.testsSent = Math.max(st.testsSent || 0, nTests); save(); }
+      } catch (e) { /* stays queued; Submit results tries again */ }
+    }
+
+    /* ---------- go ---------- */
+    if (window.W2) W2.wire();
+    // students who joined before the Group box land on the join screen once; they may leave it empty
+    const askGroup = !STUDY_ON && st.classCode && !st.groupAsked && !st.group;
+    if (st.classCode && !askGroup) { current = 'map'; }
+    $('teacher-link').classList.toggle('hidden', STUDY_ON);     // study: the lecturer's code page is not linked for students
+    applyLang();
+    show(current);
+    if (window.LIVES) LIVES.syncClass(ENDPOINT);
+    if (st.classCode && !askGroup && !GQT.fromUrl() && STUDY_ON && GQT.needPre()) GQT.start('pre', () => openGuide(true));   // study: no level before the pre-test
+    else if (askGroup) { $('entry-error').textContent = T('New: playing as a team? Type your group. Playing alone? Leave it empty. Then press the button. Your progress is kept.', 'Baharu: bermain secara berpasukan? Taip kumpulan anda. Bermain seorang? Biarkan kosong. Kemudian tekan butang. Kemajuan anda tetap disimpan.'); $('in-group').focus(); }
+  </script>
+  <script>
+    /* Start-up check. Every game file must have arrived, and in study mode the route must be whole, before the game
+       starts. If a file is missing it is fetched again (twice at most) and the page is opened afresh, so the files
+       run in their right order. If it still fails: a plain message and a Reload button; nothing starts, nothing is logged. */
+    (function () {
+      var NEED = [['labels.js', 'GQLabels'], ['graph.js', 'GraphEngine'], ['study.js', 'STUDY'], ['adventure.js', 'worldLandmark'], ['sound.js', 'SFX'], ['play.js', 'PLAY'],
+        ['studylevels.js', 'SLV'], ['lives.js', 'LIVES'], ['fun.js', 'FUN'], ['trail.js', 'TRAIL'], ['isles.js', 'ISLES'], ['depot.js', 'DEPOT'], ['world1.js', 'W1'], ['world2.js', 'W2'],
+        ['world4.js', 'W4'], ['world5.js', 'W5'], ['world6.js', 'W6'], ['boss.js', 'BOSS'], ['learn-offer.js', 'LEARNOFFER'], ['tests.js', 'GQT']];
+      var KEY = 'gq_boot_tries', MAX = 2, box = null;
+      var tries = function () { try { return +sessionStorage.getItem(KEY) || 0; } catch (e) { return MAX; } };
+      var setTries = function (n) { try { if (n) sessionStorage.setItem(KEY, String(n)); else sessionStorage.removeItem(KEY); return true; } catch (e) { return false; } };
+      function screen(html) {
+        if (!box) {
+          box = document.createElement('div'); box.id = 'gq-boot'; box.setAttribute('role', 'alert');
+          box.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#faf8f6;color:#17130c;font:16px/1.5 "DM Sans",system-ui,sans-serif;text-align:center';
+          document.body.appendChild(box);
+        }
+        box.innerHTML = '<div style="max-width:420px">' + html + '</div>';
+      }
+      function fail() {
+        screen('<p lang="en" style="margin:0 0 10px"><b>Graph Quest did not load completely.</b><br>Check your internet connection, then press Reload.</p>' +
+          '<p lang="ms" style="margin:0 0 18px"><b>Graph Quest tidak dimuatkan sepenuhnya.</b><br>Semak sambungan Internet anda, kemudian tekan Muat semula.</p>' +
+          '<button id="gq-boot-reload" type="button" style="min-height:48px;padding:10px 22px;font:700 16px/1 inherit;color:#17130c;background:#ee6c34;border:2px solid #17130c;border-radius:12px;box-shadow:0 3px 0 #17130c;cursor:pointer">Reload · Muat semula</button>');
+        document.getElementById('gq-boot-reload').onclick = function () { setTries(0); location.reload(); };
+      }
+      window.GQBOOT = { fail: fail, need: NEED };
+      var missing = NEED.filter(function (n) { return typeof window[n[1]] === 'undefined'; }).map(function (n) { return n[0]; });
+      // study mode: every level of the route must be there (the worlds in their own files; World 3's numbered levels are in this page)
+      var route = !missing.length && STUDY.on ? STUDY.routeMissing({ 1: W1, 2: W2, 4: W4 }, true) : [];
+      if (!missing.length && !route.length) {
+        setTries(0);
+        var main = document.createElement('script');
+        main.textContent = document.getElementById('gq-main').textContent;
+        document.body.appendChild(main);
+        return;
+      }
+      var n = tries();
+      if (n >= MAX || !window.fetch || !missing.length) return fail();
+      screen('<p style="margin:0">Loading… · Memuatkan…</p>');
+      var get = function () { return Promise.all(missing.map(function (f) { return fetch(f, { cache: 'reload' }).then(function (r) { if (!r.ok) throw new Error(f); return r.text(); }); })); };
+      var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+      get().catch(function () { return wait(1500).then(get); }).then(function () {
+        if (!setTries(n + 1)) return fail();
+        location.replace(location.href);
+      }, fail);
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "64111b69c3f540099828ebc636708e31"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>
